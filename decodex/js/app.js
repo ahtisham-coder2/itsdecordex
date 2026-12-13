@@ -230,10 +230,17 @@
       // Static pages
       const pages = [
         { type: 'Page', title: 'About DecodeX', subtitle: 'Brand & creator', href: getPath('pages/about.html') },
+        { type: 'Page', title: 'Phone Reviews', subtitle: 'Phone reviews and specifications', href: getPath('pages/reviews.html') },
         { type: 'Page', title: 'Phone Finder', subtitle: 'Find your next phone', href: getPath('pages/finder.html') },
+        { type: 'Page', title: 'Compare Phones', subtitle: 'Compare phone specifications', href: getPath('pages/compare.html') },
+        { type: 'Page', title: 'Videos', subtitle: 'Watch DecodeX videos', href: getPath('pages/videos.html') },
+        { type: 'Page', title: 'Achievements', subtitle: 'Creator milestones', href: getPath('pages/achievements.html') },
+        { type: 'Page', title: 'Giveaways', subtitle: 'Community giveaways', href: getPath('pages/giveaways.html') },
         { type: 'Page', title: 'Contact', subtitle: 'Get in touch', href: getPath('pages/contact.html') },
-        { type: 'Page', title: 'Gadgets', subtitle: 'Accessories & more', href: getPath('pages/gadgets.html') },
-        { type: 'Page', title: 'Blog', subtitle: 'Tips & guides', href: getPath('pages/blog.html') }
+        { type: 'Page', title: 'Gadgets', subtitle: 'Accessories and more', href: getPath('pages/gadgets.html') },
+        { type: 'Page', title: 'Blog', subtitle: 'Tips and guides', href: getPath('pages/blog.html') },
+        { type: 'Page', title: 'Privacy Policy', subtitle: 'Privacy and data use', href: getPath('pages/privacy.html') },
+        { type: 'Page', title: 'Terms and Conditions', subtitle: 'Website terms', href: getPath('pages/terms.html') }
       ];
       pages.forEach((p) => {
         if (p.title.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q)) {
