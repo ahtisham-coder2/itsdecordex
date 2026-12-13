@@ -14,4 +14,6 @@
   <url><loc>https://itsdecordex.vercel.app/pages/blog-phone-specs.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://itsdecordex.vercel.app/pages/blog-android-security.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://itsdecordex.vercel.app/pages/contact.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
