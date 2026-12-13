@@ -1,88 +1,108 @@
 /**
  * DecodeX Videos Dataset
- * Supports YouTube, TikTok, and local video references.
- * Demo content for illustration.
+ * Verified published TikTok videos. Keep only real posts with individual video URLs.
+ * Latest entries are shown first.
  */
 const VIDEOS_DATA = [
   {
-  id: "v1",
-  title: "Redmi Note 10 Pro — Old but Gold!",
-  platform: "tiktok",
-  url: "https://www.tiktok.com/@itsdecordex/video/7666840995035647240?_r=1&_t=ZS-99pfHp9TWR3",
-  thumbnail:"assets/images/video/redmi 10.png",
-  category: "Mobile Reviews",
-  date: "2026-07-26",
-  description: "Redmi Note 10 Pro aaj bhi ek solid all-rounder phone hai — 128GB review."
-},
+    id: "v1",
+    title: "Vivo Y05 vs Infinix Smart 20",
+    platform: "tiktok",
+    url: "https://tiktok.com/@itsdecordex/video/7718397159510428980",
+    thumbnail: "https://images.buffer.com/thumbnail/-WDnjEU0HuqCkDsNCeRuZfZ3LPV2oGkZEYJH5xiswl0?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1d414797a6dc17e9dcb298",
+    category: "Phone Comparison",
+    date: "2026-12-12",
+    description: "Battery, display, protection aur price ka comparison."
+  },
   {
     id: "v2",
-    title: "iPhone 16 Pro Max vs S24 Ultra",
-    platform: "youtube",
-    url: "https://youtube.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=700&fit=crop",
-    category: "Comparisons",
-    date: "2024-10-28",
-    description: "Flagship showdown — display, camera, battery and daily use."
+    title: "Samsung Galaxy A27 5G vs Galaxy A17",
+    platform: "tiktok",
+    url: "https://tiktok.com/@itsdecordex/video/7718395123763023156",
+    thumbnail: "https://images.buffer.com/thumbnail/vCQJwCpDxqYEbHXuq3WrrY8vhWwVZUmjaXJmoAghZ-o?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1d3f623e9f476b1afbb407",
+    category: "Phone Comparison",
+    date: "2026-12-12",
+    description: "Samsung ke dono phones ka side-by-side comparison."
   },
   {
     id: "v3",
-    title: "Best Budget Phones Under 60K PKR",
+    title: "Redmi Note 13 Pro vs Infinix Zero 40",
     platform: "tiktok",
-    url: "https://www.tiktok.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&h=700&fit=crop",
-    category: "Tech Tips",
-    date: "2024-12-01",
-    description: "Quick recommendations for value phones in Pakistan."
+    url: "https://www.tiktok.com/@itsdecordex/video/7717661758168550677",
+    thumbnail: "https://images.buffer.com/thumbnail/PoSJ4TWgsBo2SoZj2omsGHa3PYCwkhXWgJSE5GlX7y4?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FDaaYmXKXCEioGyjN.mp4",
+    category: "Phone Comparison",
+    date: "2026-12-10",
+    description: "200MP camera ya 50MP selfie? Dono phones ka comparison."
   },
   {
     id: "v4",
-    title: "Xiaomi 14T Pro Unboxing",
-    platform: "youtube",
-    url: "https://youtube.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=700&fit=crop",
-    category: "Mobile Reviews",
-    date: "2024-10-05",
-    description: "First look at Leica cameras and 120W charging."
+    title: "realme Neo 8 vs Infinix Note 60 Pro",
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@itsdecordex/video/7717257245578317108",
+    thumbnail: "https://images.buffer.com/thumbnail/-T_fYa_rzL6T85g-jl1UkVw-oaWgjR95kixV9KsTYHY?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FGYifiOEuGveZTFIy.mp4",
+    category: "Phone Comparison",
+    date: "2026-12-09",
+    description: "Performance, battery, charging aur warranty ka comparison."
   },
   {
     id: "v5",
-    title: "How to Choose a Phone in 2025",
+    title: "Infinix Smart 20 vs Itel A300 Plus",
     platform: "tiktok",
-    url: "https://www.tiktok.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=700&fit=crop",
-    category: "Tech Tips",
-    date: "2025-01-08",
-    description: "Simple framework: budget, camera, battery, performance."
+    url: "https://tiktok.com/@itsdecordex/video/7716920374218329351",
+    thumbnail: "https://images.buffer.com/thumbnail/kWV4UmUfgc4GiqPxTDKo72qXT0C6S8gXqGvifFYRTq0?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FgDavbpOsAkgEXtiA.mp4",
+    category: "Phone Comparison",
+    date: "2026-12-08",
+    description: "Budget phones: price, protection, battery aur features."
   },
   {
     id: "v6",
-    title: "Pixel 9 Pro Camera Test",
-    platform: "youtube",
-    url: "https://youtube.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=700&fit=crop",
-    category: "Mobile Reviews",
-    date: "2024-09-15",
-    description: "Night sight, Magic Editor and real-world samples."
+    title: "Redmi Note 15 vs Infinix Note 60",
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@itsdecordex/video/7716565937167535380",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801507fca9759db756b59_thumbnail.webp",
+    category: "Phone Comparison",
+    date: "2026-12-07",
+    description: "Display, charging, network aur price ka comparison."
   },
   {
     id: "v7",
-    title: "Giveaway Announcement — Watch & Win",
+    title: "Infinix Note 60 Pro vs Infinix Note 70",
     platform: "tiktok",
-    url: "https://www.tiktok.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1601784551446-20c9e55cdb6c?w=400&h=700&fit=crop",
-    category: "Giveaways",
-    date: "2024-11-20",
-    description: "Community giveaway details and entry rules."
+    url: "https://www.tiktok.com/@itsdecordex/video/7716162317653708052",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca9759db756b8b_thumbnail.webp",
+    category: "Phone Comparison",
+    date: "2026-12-06",
+    description: "Design, performance, camera aur battery comparison."
   },
   {
     id: "v8",
-    title: "realme GT 6 Gaming Benchmarks",
-    platform: "youtube",
-    url: "https://youtube.com/@itsdecordex",
-    thumbnail: "https://images.unsplash.com/photo-1601784551446-20c9e55cdb6c?w=400&h=700&fit=crop",
-    category: "Gaming",
-    date: "2024-07-22",
-    description: "Genshin, COD Mobile and thermals on Snapdragon 8s Gen 3."
+    title: "Redmi Note 13 vs Infinix Note 40",
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@itsdecordex/video/7716015700699073798",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801507fca9759db756b5b_thumbnail.webp",
+    category: "Phone Comparison",
+    date: "2026-12-06",
+    description: "Budget segment mein dono phones ka comparison."
+  },
+  {
+    id: "v9",
+    title: "realme Buds T500 Harry Potter Edition Unboxing",
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@itsdecordex/video/7710154438920441108",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca9759db756b95_thumbnail.webp",
+    category: "Gadgets & Unboxing",
+    date: "2026-11-20",
+    description: "Limited-edition realme Buds T500 Harry Potter Edition unboxing."
+  },
+  {
+    id: "v10",
+    title: "Aap Ka Phone Aap Ke Baare Mein Kitni Baatein Jaanta Hai?",
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@itsdecordex/video/7700238593519815956",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca9759db756bea_thumbnail.webp",
+    category: "Tech Facts & Privacy",
+    date: "2026-10-24",
+    description: "Phone permissions, location, microphone aur digital privacy."
   }
 ];
 
