@@ -32,6 +32,7 @@
         </div>
 
         <form id="contact-form" class="contact-form" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
           <div class="form-row">
             <div class="form-group">
               <label for="name">Name *</label>
@@ -66,8 +67,7 @@
             <span class="error-msg">Please enter a message</span>
           </div>
           <p style="font-size:var(--fs-xs);color:var(--color-text-muted)">
-            <!-- Integration point: connect Formspree, EmailJS or your backend here. No API keys in frontend. -->
-            Form opens your email client as a fallback (mailto). For production, wire a secure email endpoint.
+            Messages are sent through FormSubmit to DecodeX’s contact email. Please do not include passwords or other sensitive personal information.
           </p>
           <button type="submit" class="btn btn--primary btn--lg">Send Message</button>
         </form>
