@@ -1454,3 +1454,77 @@
     opacity: 1;
   }
 }
+
+
+/* ---------- Final responsive polish ---------- */
+@media (max-width: 768px) {
+  #site-header .header-actions {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  #site-header .logo {
+    flex: 0 0 auto;
+    max-width: 130px;
+    white-space: nowrap;
+  }
+
+  #site-header .search-bar-trigger {
+    flex: 0 1 190px;
+    min-width: 40px;
+  }
+
+  .compare-mobile__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .compare-mobile__row > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  #site-header .logo {
+    max-width: 124px;
+    gap: 7px;
+    font-size: 1.1rem;
+  }
+
+  #site-header .logo__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  #site-header .search-bar-trigger {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  #site-header .search-bar-trigger span,
+  #site-header .search-bar-trigger kbd {
+    display: none;
+  }
+
+  #site-header .header-actions {
+    gap: 5px;
+  }
+}
+
+.compare-desktop {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.compare-select {
+  width: min(100%, 280px);
+  min-width: 0;
+  flex: 1 1 220px;
+}
