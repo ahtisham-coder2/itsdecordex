@@ -1528,3 +1528,62 @@
   min-width: 0;
   flex: 1 1 220px;
 }
+
+
+/* ========== DECODEX MASCOT POSES ========== */
+.page-mascot {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.12));
+}
+
+.page-mascot--large {
+  width: min(100%, 290px);
+}
+
+.page-mascot--compact {
+  width: min(100%, 170px);
+}
+
+.mascot-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+  max-width: 680px;
+  margin: 0 auto var(--space-8);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-card);
+}
+
+.mascot-note p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.mascot-note--wide {
+  max-width: 760px;
+}
+
+@media (max-width: 560px) {
+  .mascot-note {
+    gap: 8px;
+    padding: var(--space-3);
+  }
+
+  .mascot-note .page-mascot--compact {
+    width: 118px;
+    flex: 0 0 118px;
+  }
+
+  .mascot-note p {
+    font-size: var(--fs-xs);
+  }
+}
