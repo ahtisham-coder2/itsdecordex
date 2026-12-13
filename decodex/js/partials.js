@@ -35,6 +35,7 @@
         </nav>
 
         <div class="header-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
           <button class="search-bar-trigger" data-search-open aria-label="Open search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span>Search anything...</span>
