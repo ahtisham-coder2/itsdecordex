@@ -40,51 +40,127 @@
   <script src="../js/partials.js"></script>
   <script src="../js/app.js"></script>
   <script>
-    (function(){
-      const a=document.getElementById('phone-a'), b=document.getElementById('phone-b'), out=document.getElementById('compare-output'), status=document.getElementById('compare-status');
-      if(!window.PHONES_DATA) return;
-      const opts=window.PHONES_DATA.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
-      a.innerHTML=opts; b.innerHTML=opts;
-      a.value = "infinix-note-60-pro";
-      b.value = "realme-15-pro";
-      document.getElementById('run-compare').addEventListener('click',()=>{
-        const pa=window.PHONES_DATA.find(x=>x.id===a.value), pb=window.PHONES_DATA.find(x=>x.id===b.value);
-        if(!pa||!pb) {
-          if(status) status.textContent='Please select two available phones.';
-          out.innerHTML='';
-          return;
-        }
-        if(pa.id===pb.id) {
-          if(status) status.textContent='Choose two different phones to compare.';
-          out.innerHTML='';
-          return;
-        }
-        if(status) status.textContent='';
-        const rows=[
-          ['Price (PKR)', (pa.pricePKR ? 'PKR '+pa.pricePKR.toLocaleString() : 'Not verified') + (pa.priceChecked ? ' · checked '+pa.priceChecked : ''), (pb.pricePKR ? 'PKR '+pb.pricePKR.toLocaleString() : 'Not verified') + (pb.priceChecked ? ' · checked '+pb.priceChecked : '')],
-          ['Display', pa.display.size+' '+pa.display.refreshRate, pb.display.size+' '+pb.display.refreshRate],
+    (function () {
+      const a = document.getElementById('phone-a');
+      const b = document.getElementById('phone-b');
+      const out = document.getElementById('compare-output');
+      const status = document.getElementById('compare-status');
+      const run = document.getElementById('run-compare');
+      const phones = Array.isArray(window.PHONES_DATA) ? window.PHONES_DATA : [];
+      if (!a || !b || !out || !run || !phones.length) {
+        if (status) status.textContent = 'Phone catalogue could not be loaded. Please refresh the page.';
+        return;
+      }
+
+      const escapeHtml = (value) => String(value ?? 'Not listed')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+      const value = (v) => Array.isArray(v) ? v.join(', ') : (v == null || v === '' ? 'Not listed' : v);
+      const price = (p) => Number.isFinite(p.pricePKR) && p.pricePKR > 0
+        ? 'PKR ' + Number(p.pricePKR).toLocaleString('en-PK')
+        : 'Not verified';
+      const groups = [...new Set(phones.map(p => p.brand || 'Other'))];
+      const options = groups.map(brand => {
+        const items = phones.filter(p => (p.brand || 'Other') === brand)
+          .map(p => '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>').join('');
+        return '<optgroup label="' + escapeHtml(brand) + '">' + items + '</optgroup>';
+      }).join('');
+      a.innerHTML = options;
+      b.innerHTML = options;
+      a.value = phones.some(p => p.id === 'infinix-note-60-pro') ? 'infinix-note-60-pro' : phones[0].id;
+      b.value = phones.some(p => p.id === 'realme-15-pro') ? 'realme-15-pro' : (phones[1]?.id || phones[0].id);
+
+      const rowsFor = (pa, pb) => {
+        const specs = [
+          ['Price in Pakistan', price(pa), price(pb)],
+          ['Price checked', pa.priceChecked || 'Not available', pb.priceChecked || 'Not available'],
+          ['Display size', pa.display?.size, pb.display?.size],
+          ['Display type', pa.display?.type, pb.display?.type],
+          ['Resolution', pa.display?.resolution, pb.display?.resolution],
+          ['Refresh rate', pa.display?.refreshRate, pb.display?.refreshRate],
           ['Chipset', pa.chipset, pb.chipset],
+          ['GPU', pa.gpu, pb.gpu],
           ['RAM', pa.ram, pb.ram],
           ['Storage', pa.storage, pb.storage],
-          ['Rear camera', pa.cameras.rear, pb.cameras.rear],
+          ['Expandable storage', pa.expandability, pb.expandability],
+          ['Rear cameras', pa.cameras?.rear, pb.cameras?.rear],
+          ['Front camera', pa.cameras?.front, pb.cameras?.front],
+          ['Video recording', pa.cameras?.video, pb.cameras?.video],
           ['Battery', pa.battery, pb.battery],
           ['Charging', pa.charging, pb.charging],
+          ['Operating system', pa.os, pb.os],
+          ['SIM', pa.connectivity?.sim, pb.connectivity?.sim],
+          ['5G', pa.connectivity?.fiveG == null ? null : (pa.connectivity.fiveG ? 'Yes' : 'No'), pb.connectivity?.fiveG == null ? null : (pb.connectivity.fiveG ? 'Yes' : 'No')],
+          ['Wi-Fi', pa.connectivity?.wifi, pb.connectivity?.wifi],
+          ['Bluetooth', pa.connectivity?.bluetooth, pb.connectivity?.bluetooth],
+          ['NFC', pa.connectivity?.nfc == null ? null : (pa.connectivity.nfc ? 'Yes' : 'No'), pb.connectivity?.nfc == null ? null : (pb.connectivity.nfc ? 'Yes' : 'No')],
+          ['USB', pa.connectivity?.usb, pb.connectivity?.usb],
+          ['Dimensions', pa.dimensions, pb.dimensions],
           ['Weight', pa.weight, pb.weight],
-          ['OS', pa.os, pb.os]
+          ['Materials', pa.materials, pb.materials],
+          ['Colours', value(pa.colors), value(pb.colors)],
+          ['Water resistance', pa.waterResistance, pb.waterResistance],
+          ['Security', pa.security, pb.security],
+          ['Sensors', value(pa.sensors), value(pb.sensors)],
+          ['Special features', value(pa.features), value(pb.features)],
+          ['Availability', pa.availability, pb.availability],
+          ['Pros', value(pa.pros), value(pb.pros)],
+          ['Cons', value(pa.cons), value(pb.cons)],
+          ['DecodeX verdict', pa.verdict, pb.verdict]
         ];
-        out.innerHTML=`
+        return specs;
+      };
+
+      function render() {
+        const pa = phones.find(p => p.id === a.value);
+        const pb = phones.find(p => p.id === b.value);
+        if (!pa || !pb) {
+          status.textContent = 'Please select two available phones.';
+          out.innerHTML = '';
+          return;
+        }
+        if (pa.id === pb.id) {
+          status.textContent = 'Choose two different phones to compare.';
+          out.innerHTML = '';
+          return;
+        }
+        status.textContent = 'Comparing ' + pa.name + ' with ' + pb.name + '.';
+        const rows = rowsFor(pa, pb);
+        const cell = (v) => '<td>' + escapeHtml(value(v)) + '</td>';
+        const tableRows = rows.map(r => '<tr><th scope="row">' + escapeHtml(r[0]) + '</th>' + cell(r[1]) + cell(r[2]) + '</tr>').join('');
+        const sourceLink = (p) => p.priceSource
+          ? '<a href="' + escapeHtml(p.priceSource) + '" target="_blank" rel="noopener">Price source</a>'
+          : 'No price source linked';
+        out.innerHTML = `
+          <div class="compare-source-note" style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin:0 0 var(--space-4);font-size:var(--fs-xs);color:var(--color-text-muted)">
+            <span><strong>${escapeHtml(pa.name)}:</strong> ${sourceLink(pa)}</span>
+            <span><strong>${escapeHtml(pb.name)}:</strong> ${sourceLink(pb)}</span>
+          </div>
           <div class="compare-desktop">
             <table class="compare-table">
-              <thead><tr><th>Spec</th><th>${pa.name}</th><th>${pb.name}</th></tr></thead>
-              <tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
+              <thead><tr><th scope="col">Specification</th><th scope="col">${escapeHtml(pa.name)}</th><th scope="col">${escapeHtml(pb.name)}</th></tr></thead>
+              <tbody>${tableRows}</tbody>
             </table>
           </div>
           <div class="compare-mobile">
-            ${rows.map(r=>`<div class="compare-mobile__section"><div class="compare-mobile__label">${r[0]}</div><div class="compare-mobile__row"><div><strong>${pa.name}</strong><br>${r[1]}</div><div><strong>${pb.name}</strong><br>${r[2]}</div></div></div>`).join('')}
+            ${rows.map(r => `
+              <section class="compare-mobile__section">
+                <div class="compare-mobile__label">${escapeHtml(r[0])}</div>
+                <div class="compare-mobile__row">
+                  <div><strong>${escapeHtml(pa.name)}</strong><br>${escapeHtml(value(r[1]))}</div>
+                  <div><strong>${escapeHtml(pb.name)}</strong><br>${escapeHtml(value(r[2]))}</div>
+                </div>
+              </section>
+            `).join('')}
           </div>
+          <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-top:var(--space-4)">“Not listed” means the catalogue does not currently contain that specification. Prices are shown only when a dated Pakistan source is recorded.</p>
         `;
-      });
-      document.getElementById('run-compare').click();
+      }
+      run.addEventListener('click', render);
+      a.addEventListener('change', render);
+      b.addEventListener('change', render);
+      render();
     })();
   </script>
 </body>
