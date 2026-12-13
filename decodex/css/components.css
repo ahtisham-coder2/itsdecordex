@@ -1447,3 +1447,10 @@
     flex-basis: 165px;
   }
 }
+
+/* Keep video play controls visible on touch screens. */
+@media (hover: none) {
+  .video-card__play {
+    opacity: 1;
+  }
+}
