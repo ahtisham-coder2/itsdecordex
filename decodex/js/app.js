@@ -427,100 +427,125 @@
   function initPhoneFinder() {
     const form = document.getElementById('finder-form');
     const resultsEl = document.getElementById('finder-results');
-    if (!form || !resultsEl || !window.PHONES_DATA) return;
+    if (!form || !resultsEl || !Array.isArray(window.PHONES_DATA)) return;
 
     const chips = form.querySelectorAll('.criteria-chip');
     chips.forEach((chip) => {
       const input = chip.querySelector('input');
       if (!input) return;
       chip.classList.toggle('active', input.checked);
-      input.addEventListener('change', () => {
-        chip.classList.toggle('active', input.checked);
-      });
+      input.addEventListener('change', () => chip.classList.toggle('active', input.checked));
     });
 
     const budgetSlider = form.querySelector('#budget-slider');
     const budgetDisplay = form.querySelector('#budget-display');
+    const formatPrice = (price) => Number(price).toLocaleString('en-PK');
     if (budgetSlider && budgetDisplay) {
-      budgetSlider.addEventListener('input', () => {
-        budgetDisplay.textContent = 'Up to PKR ' + Number(budgetSlider.value).toLocaleString();
-      });
+      const updateBudget = () => {
+        budgetDisplay.textContent = 'Up to PKR ' + formatPrice(budgetSlider.value);
+      };
+      budgetSlider.addEventListener('input', updateBudget);
+      updateBudget();
     }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const selected = Array.from(form.querySelectorAll('.criteria-chip.active')).map((c) => c.dataset.criteria);
+      const selected = Array.from(form.querySelectorAll('.criteria-chip input:checked'))
+        .map((input) => input.closest('.criteria-chip')?.dataset.criteria)
+        .filter(Boolean);
       const maxBudget = budgetSlider ? Number(budgetSlider.value) : 500000;
-
       const weights = {
         gaming: 25, camera: 25, battery: 20, performance: 25,
         display: 15, budget: 20, 'content-creation': 20, 'daily-use': 10
       };
 
-      const scored = window.PHONES_DATA
-        .filter((p) => Number.isFinite(p.pricePKR) && p.pricePKR <= maxBudget)
-        .map((p) => {
-          const categories = Array.isArray(p.categories) ? p.categories : [];
-          let earned = 0;
-          const reasons = [];
-          const matches = {
-            gaming: categories.includes('gaming') || categories.includes('performance'),
-            camera: categories.includes('camera'),
-            battery: categories.includes('battery') || parseInt(p.battery, 10) >= 5000,
-            performance: categories.includes('performance') || categories.includes('flagship'),
-            display: categories.includes('display'),
-            budget: p.pricePKR < 80000,
-            'content-creation': categories.includes('content-creation') || categories.includes('camera'),
-            'daily-use': categories.includes('daily-use') || categories.includes('value')
-          };
-          const labels = {
-            gaming: 'Strong performance for gaming',
-            camera: 'Camera-focused option',
-            battery: 'Battery-focused option',
-            performance: 'Strong chipset category',
-            display: 'Display-focused option',
-            budget: 'Budget-friendly',
-            'content-creation': 'Suitable for content creation',
-            'daily-use': 'Tagged for everyday use'
-          };
-
-          selected.forEach((criterion) => {
-            if (matches[criterion]) {
-              earned += weights[criterion] || 0;
-              reasons.push(labels[criterion] || criterion);
-            }
-          });
-
-          const possible = selected.reduce((sum, criterion) => sum + (weights[criterion] || 0), 0);
-          const score = selected.length ? (possible ? Math.round((earned / possible) * 100) : 0) : 50;
-          if (!selected.length) reasons.push('Within your selected budget');
-
-          return { phone: p, score, reasons };
-        })
-        .filter((item) => !selected.length || item.score > 0)
+      const pricedPhones = window.PHONES_DATA.filter((p) =>
+        Number.isFinite(p.pricePKR) && p.pricePKR > 0 && p.pricePKR <= maxBudget
+      );
+      const scored = pricedPhones.map((p) => {
+        const categories = Array.isArray(p.categories) ? p.categories : [];
+        const matches = {
+          gaming: categories.includes('gaming') || categories.includes('performance'),
+          camera: categories.includes('camera'),
+          battery: categories.includes('battery') || Number.parseInt(p.battery, 10) >= 5000,
+          performance: categories.includes('performance') || categories.includes('flagship') || categories.includes('flagship-killer'),
+          display: categories.includes('display') || /amoled|oled/i.test(p.display?.type || ''),
+          budget: p.pricePKR < 80000,
+          'content-creation': categories.includes('content-creation') || categories.includes('camera'),
+          'daily-use': categories.includes('daily-use') || categories.includes('value')
+        };
+        const labels = {
+          gaming: 'Gaming / performance focused', camera: 'Camera-focused option',
+          battery: 'Large battery', performance: 'Strong chipset category',
+          display: 'OLED / display-focused option', budget: 'Budget-friendly',
+          'content-creation': 'Suitable for content creation', 'daily-use': 'Everyday-use option'
+        };
+        let earned = 0;
+        const reasons = [];
+        selected.forEach((criterion) => {
+          if (matches[criterion]) {
+            earned += weights[criterion] || 0;
+            reasons.push(labels[criterion] || criterion);
+          }
+        });
+        const possible = selected.reduce((sum, criterion) => sum + (weights[criterion] || 0), 0);
+        const score = selected.length ? Math.round((earned / (possible || 1)) * 100) : 50;
+        if (!selected.length) reasons.push('Within your selected budget');
+        return { phone: p, score, reasons };
+      }).filter((item) => !selected.length || item.score > 0)
         .sort((a, b) => b.score - a.score || a.phone.pricePKR - b.phone.pricePKR)
         .slice(0, 6);
 
-      if (scored.length === 0) {
-        resultsEl.innerHTML = '<div class="empty-state"><p class="empty-state__title">No matches</p><p class="empty-state__desc">Try adjusting budget or criteria.</p></div>';
-        return;
-      }
+      const unknownPrice = window.PHONES_DATA.filter((p) =>
+        (!Number.isFinite(p.pricePKR) || p.pricePKR <= 0) &&
+        (!selected.length || selected.some((criterion) => {
+          const cats = Array.isArray(p.categories) ? p.categories : [];
+          return criterion === 'gaming' ? cats.includes('gaming') || cats.includes('performance')
+            : criterion === 'camera' ? cats.includes('camera')
+            : criterion === 'battery' ? cats.includes('battery') || Number.parseInt(p.battery, 10) >= 5000
+            : criterion === 'performance' ? cats.includes('performance') || cats.includes('flagship') || cats.includes('flagship-killer')
+            : criterion === 'display' ? cats.includes('display') || /amoled|oled/i.test(p.display?.type || '')
+            : criterion === 'content-creation' ? cats.includes('content-creation') || cats.includes('camera')
+            : criterion === 'daily-use' ? cats.includes('daily-use') || cats.includes('value')
+            : false;
+        }))
+      ).slice(0, 4);
 
-      resultsEl.innerHTML = `
-        <h3 style="margin-bottom:var(--space-4)">Recommended for you</h3>
-        <p style="font-size:var(--fs-sm);color:var(--color-text-muted);margin-bottom:var(--space-6)">Matches are based on your selected priorities. Scores are indicative, not absolute rankings.</p>
+      const priceNote = '<p class="finder-note" style="font-size:var(--fs-xs);color:var(--color-text-muted);margin:0 0 var(--space-4)">Only phones with a listed Pakistan price are counted against your budget. Unverified-price phones are shown separately and are not confirmed to fit your budget.</p>';
+      const pricedMarkup = scored.length ? `
+        <h3 style="margin-bottom:var(--space-4)">Recommended matches</h3>
+        <p style="font-size:var(--fs-sm);color:var(--color-text-muted);margin-bottom:var(--space-6)">Scores reflect your selected priorities and the available catalogue data.</p>
         ${scored.map(({ phone: p, score, reasons }) => `
           <div class="match-card">
             <div class="match-score">${score}%</div>
             <div>
               <strong style="color:var(--color-text-primary)">${p.name}</strong>
-              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · PKR ${p.pricePKR.toLocaleString()} · price checked ${p.priceChecked || "date unavailable"}</div>
-              <div style="font-size:var(--fs-xs);margin-top:var(--space-2);color:var(--color-text-secondary)">${reasons.slice(0, 3).join(' · ') || 'Good overall match'}</div>
+              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · PKR ${formatPrice(p.pricePKR)} · ${p.priceChecked ? 'checked ' + p.priceChecked : 'price date unavailable'}</div>
+              <div style="font-size:var(--fs-xs);margin-top:var(--space-2);color:var(--color-text-secondary)">${reasons.slice(0, 3).join(' · ') || 'General match'}</div>
+              ${p.priceSource ? `<a href="${p.priceSource}" target="_blank" rel="noopener" style="font-size:var(--fs-xs)">Price source</a>` : ''}
             </div>
-            <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">View</a>
+            <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">Details</a>
           </div>
         `).join('')}
-      `;
+      ` : '<div class="empty-state"><p class="empty-state__title">No verified-price matches</p><p class="empty-state__desc">Increase your budget or clear some priorities. Phones without a verified Pakistan price are listed separately below.</p></div>';
+
+      const unknownMarkup = unknownPrice.length ? `
+        <h3 style="margin:var(--space-8) 0 var(--space-3)">More phones to explore</h3>
+        <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-4)">Current Pakistan price not verified — these phones are not included in the budget match above.</p>
+        ${unknownPrice.map((p) => `
+          <div class="match-card">
+            <div style="min-width:52px"><span class="badge badge--neutral">Price N/A</span></div>
+            <div>
+              <strong style="color:var(--color-text-primary)">${p.name}</strong>
+              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · ${p.chipset || 'Chipset not listed'}</div>
+              <div style="font-size:var(--fs-xs);color:var(--color-text-secondary)">${p.display?.size || 'Display N/A'} · ${p.ram || 'RAM N/A'} · ${p.battery || 'Battery N/A'}</div>
+            </div>
+            <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">Details</a>
+          </div>
+        `).join('')}
+      ` : '';
+
+      resultsEl.innerHTML = priceNote + pricedMarkup + unknownMarkup;
     });
   }
 
