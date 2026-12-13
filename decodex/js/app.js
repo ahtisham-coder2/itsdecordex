@@ -204,7 +204,7 @@
             items.push({
               type: 'Phone',
               title: p.name,
-              subtitle: `${p.brand} · PKR ${p.pricePKR.toLocaleString()}`,
+              subtitle: `${p.brand} · ${p.pricePKR ? "PKR " + p.pricePKR.toLocaleString() : "Price not verified"}`,
               href: getPath(`pages/reviews.html#${p.id}`)
             });
           }
@@ -442,7 +442,7 @@
       const maxBudget = budgetSlider ? Number(budgetSlider.value) : 500000;
 
       const scored = window.PHONES_DATA
-        .filter((p) => p.pricePKR <= maxBudget)
+        .filter((p) => Number.isFinite(p.pricePKR) && p.pricePKR <= maxBudget)
         .map((p) => {
           let score = 0;
           const reasons = [];
@@ -478,8 +478,7 @@
             score += 10;
             reasons.push('Reliable for daily use');
           }
-          if (selected.length === 0) score = 50 + (p.rating * 5);
-          else score += p.rating * 5;
+          if (selected.length === 0) score = 50;
           score = Math.min(100, Math.round(score));
           return { phone: p, score, reasons };
         })
@@ -500,7 +499,7 @@
             <div class="match-score">${score}%</div>
             <div>
               <strong style="color:var(--color-text-primary)">${p.name}</strong>
-              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · PKR ${p.pricePKR.toLocaleString()} (may vary)</div>
+              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · PKR ${p.pricePKR.toLocaleString()} · price checked ${p.priceChecked || "date unavailable"}</div>
               <div style="font-size:var(--fs-xs);margin-top:var(--space-2);color:var(--color-text-secondary)">${reasons.slice(0, 3).join(' · ') || 'Good overall match'}</div>
             </div>
             <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">View</a>
