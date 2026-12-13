@@ -437,49 +437,67 @@
       input.addEventListener('change', () => chip.classList.toggle('active', input.checked));
     });
 
-    const budgetSlider = form.querySelector('#budget-slider');
-    const budgetDisplay = form.querySelector('#budget-display');
-    const formatPrice = (price) => Number(price).toLocaleString('en-PK');
-    if (budgetSlider && budgetDisplay) {
-      const updateBudget = () => {
-        budgetDisplay.textContent = 'Up to PKR ' + formatPrice(budgetSlider.value);
-      };
-      budgetSlider.addEventListener('input', updateBudget);
-      updateBudget();
+    const slider = form.querySelector('#budget-slider');
+    const budgetInput = form.querySelector('#budget-input');
+    const display = form.querySelector('#budget-display');
+    const presets = form.querySelectorAll('[data-budget]');
+    const formatPrice = (n) => Number(n).toLocaleString('en-PK');
+    const minBudget = budgetInput ? Number(budgetInput.min) || 10000 : 10000;
+    const maxBudget = budgetInput ? Number(budgetInput.max) || 1500000 : 1500000;
+    const getBudget = () => {
+      const raw = budgetInput ? budgetInput.value : (slider ? slider.value : 250000);
+      return Math.min(maxBudget, Math.max(minBudget, Number(raw) || 250000));
+    };
+    const syncBudget = (value) => {
+      const amount = Math.min(maxBudget, Math.max(minBudget, Number(value) || minBudget));
+      if (slider) slider.value = String(amount);
+      if (budgetInput) budgetInput.value = String(amount);
+      if (display) display.textContent = 'Up to PKR ' + formatPrice(amount);
+      presets.forEach((button) => button.classList.toggle('active', Number(button.dataset.budget) === amount));
+    };
+    if (slider) slider.addEventListener('input', () => syncBudget(slider.value));
+    if (budgetInput) {
+      budgetInput.addEventListener('input', () => {
+        if (budgetInput.value !== '') syncBudget(budgetInput.value);
+      });
+      budgetInput.addEventListener('change', () => syncBudget(budgetInput.value));
     }
+    presets.forEach((button) => button.addEventListener('click', () => syncBudget(button.dataset.budget)));
+    syncBudget(budgetInput?.value || slider?.value || 250000);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const selected = Array.from(form.querySelectorAll('.criteria-chip input:checked'))
-        .map((input) => input.closest('.criteria-chip')?.dataset.criteria)
-        .filter(Boolean);
-      const maxBudget = budgetSlider ? Number(budgetSlider.value) : 500000;
+        .map((input) => input.closest('.criteria-chip')?.dataset.criteria).filter(Boolean);
+      const maxBudget = getBudget();
       const weights = {
         gaming: 25, camera: 25, battery: 20, performance: 25,
         display: 15, budget: 20, 'content-creation': 20, 'daily-use': 10
       };
-
-      const pricedPhones = window.PHONES_DATA.filter((p) =>
-        Number.isFinite(p.pricePKR) && p.pricePKR > 0 && p.pricePKR <= maxBudget
-      );
-      const scored = pricedPhones.map((p) => {
+      const matchesFor = (p) => {
         const categories = Array.isArray(p.categories) ? p.categories : [];
-        const matches = {
+        return {
           gaming: categories.includes('gaming') || categories.includes('performance'),
           camera: categories.includes('camera'),
           battery: categories.includes('battery') || Number.parseInt(p.battery, 10) >= 5000,
           performance: categories.includes('performance') || categories.includes('flagship') || categories.includes('flagship-killer'),
           display: categories.includes('display') || /amoled|oled/i.test(p.display?.type || ''),
-          budget: p.pricePKR < 80000,
+          budget: Number.isFinite(p.pricePKR) && p.pricePKR < 80000,
           'content-creation': categories.includes('content-creation') || categories.includes('camera'),
           'daily-use': categories.includes('daily-use') || categories.includes('value')
         };
-        const labels = {
-          gaming: 'Gaming / performance focused', camera: 'Camera-focused option',
-          battery: 'Large battery', performance: 'Strong chipset category',
-          display: 'OLED / display-focused option', budget: 'Budget-friendly',
-          'content-creation': 'Suitable for content creation', 'daily-use': 'Everyday-use option'
-        };
+      };
+      const labels = {
+        gaming: 'Gaming / performance', camera: 'Camera-focused', battery: 'Large battery',
+        performance: 'Strong performance', display: 'Display-focused',
+        budget: 'Budget-friendly', 'content-creation': 'Content creation',
+        'daily-use': 'Everyday use'
+      };
+      const priced = window.PHONES_DATA.filter((p) =>
+        Number.isFinite(p.pricePKR) && p.pricePKR > 0 && p.pricePKR <= maxBudget
+      );
+      const scored = priced.map((p) => {
+        const matches = matchesFor(p);
         let earned = 0;
         const reasons = [];
         selected.forEach((criterion) => {
@@ -489,63 +507,44 @@
           }
         });
         const possible = selected.reduce((sum, criterion) => sum + (weights[criterion] || 0), 0);
-        const score = selected.length ? Math.round((earned / (possible || 1)) * 100) : 50;
-        if (!selected.length) reasons.push('Within your selected budget');
-        return { phone: p, score, reasons };
+        return { phone: p, score: selected.length ? Math.round(earned / (possible || 1) * 100) : 50, reasons };
       }).filter((item) => !selected.length || item.score > 0)
         .sort((a, b) => b.score - a.score || a.phone.pricePKR - b.phone.pricePKR)
-        .slice(0, 6);
+        .slice(0, 12);
 
-      const unknownPrice = window.PHONES_DATA.filter((p) =>
+      const unknown = window.PHONES_DATA.filter((p) =>
         (!Number.isFinite(p.pricePKR) || p.pricePKR <= 0) &&
-        (!selected.length || selected.some((criterion) => {
-          const cats = Array.isArray(p.categories) ? p.categories : [];
-          return criterion === 'gaming' ? cats.includes('gaming') || cats.includes('performance')
-            : criterion === 'camera' ? cats.includes('camera')
-            : criterion === 'battery' ? cats.includes('battery') || Number.parseInt(p.battery, 10) >= 5000
-            : criterion === 'performance' ? cats.includes('performance') || cats.includes('flagship') || cats.includes('flagship-killer')
-            : criterion === 'display' ? cats.includes('display') || /amoled|oled/i.test(p.display?.type || '')
-            : criterion === 'content-creation' ? cats.includes('content-creation') || cats.includes('camera')
-            : criterion === 'daily-use' ? cats.includes('daily-use') || cats.includes('value')
-            : false;
-        }))
-      ).slice(0, 4);
+        (!selected.length || selected.some((criterion) => matchesFor(p)[criterion]))
+      ).slice(0, 8);
 
-      const priceNote = '<p class="finder-note" style="font-size:var(--fs-xs);color:var(--color-text-muted);margin:0 0 var(--space-4)">Only phones with a listed Pakistan price are counted against your budget. Unverified-price phones are shown separately and are not confirmed to fit your budget.</p>';
-      const pricedMarkup = scored.length ? `
-        <h3 style="margin-bottom:var(--space-4)">Recommended matches</h3>
-        <p style="font-size:var(--fs-sm);color:var(--color-text-muted);margin-bottom:var(--space-6)">Scores reflect your selected priorities and the available catalogue data.</p>
-        ${scored.map(({ phone: p, score, reasons }) => `
-          <div class="match-card">
-            <div class="match-score">${score}%</div>
-            <div>
-              <strong style="color:var(--color-text-primary)">${p.name}</strong>
-              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · PKR ${formatPrice(p.pricePKR)} · ${p.priceChecked ? 'checked ' + p.priceChecked : 'price date unavailable'}</div>
-              <div style="font-size:var(--fs-xs);margin-top:var(--space-2);color:var(--color-text-secondary)">${reasons.slice(0, 3).join(' · ') || 'General match'}</div>
-              ${p.priceSource ? `<a href="${p.priceSource}" target="_blank" rel="noopener" style="font-size:var(--fs-xs)">Price source</a>` : ''}
-            </div>
-            <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">Details</a>
+      const card = ({ phone: p, score, reasons }) => `
+        <article class="finder-phone-card">
+          <div class="finder-phone-card__image">
+            <img src="${p.image || ''}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-missing')">
           </div>
-        `).join('')}
-      ` : '<div class="empty-state"><p class="empty-state__title">No verified-price matches</p><p class="empty-state__desc">Increase your budget or clear some priorities. Phones without a verified Pakistan price are listed separately below.</p></div>';
-
-      const unknownMarkup = unknownPrice.length ? `
-        <h3 style="margin:var(--space-8) 0 var(--space-3)">More phones to explore</h3>
-        <p style="font-size:var(--fs-xs);color:var(--color-text-muted);margin-bottom:var(--space-4)">Current Pakistan price not verified — these phones are not included in the budget match above.</p>
-        ${unknownPrice.map((p) => `
-          <div class="match-card">
-            <div style="min-width:52px"><span class="badge badge--neutral">Price N/A</span></div>
-            <div>
-              <strong style="color:var(--color-text-primary)">${p.name}</strong>
-              <div style="font-size:var(--fs-sm);color:var(--color-text-muted)">${p.brand} · ${p.chipset || 'Chipset not listed'}</div>
-              <div style="font-size:var(--fs-xs);color:var(--color-text-secondary)">${p.display?.size || 'Display N/A'} · ${p.ram || 'RAM N/A'} · ${p.battery || 'Battery N/A'}</div>
+          <div class="finder-phone-card__content">
+            <div class="finder-phone-card__top"><span class="phone-card__brand">${p.brand}</span><span class="finder-match-score">${score}% match</span></div>
+            <h3>${p.name}</h3>
+            <div class="finder-phone-card__price">${p.pricePKR ? 'PKR ' + formatPrice(p.pricePKR) : 'Price not verified'}</div>
+            <p class="finder-phone-card__meta">${p.ram || 'RAM N/A'} · ${p.storage || 'Storage N/A'} · ${p.battery || 'Battery N/A'}</p>
+            <p class="finder-phone-card__meta">${p.display?.size || 'Display N/A'} ${p.display?.type || ''} · ${p.chipset || 'Chipset N/A'}</p>
+            <p class="finder-phone-card__reasons">${reasons.slice(0, 3).map((x) => labels[x] || x).join(' · ') || 'Within your selected budget'}</p>
+            <div class="finder-phone-card__actions">
+              <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--primary btn--sm">Full details</a>
+              ${p.priceSource ? '<a class="btn btn--outline btn--sm" href="' + p.priceSource + '" target="_blank" rel="noopener">Price source</a>' : ''}
             </div>
-            <a href="${getPath('pages/reviews.html#' + p.id)}" class="btn btn--outline btn--sm">Details</a>
           </div>
-        `).join('')}
-      ` : '';
+        </article>`;
 
-      resultsEl.innerHTML = priceNote + pricedMarkup + unknownMarkup;
+      const unknownCard = (p) => card({ phone: p, score: 0, reasons: ['Current Pakistan price not verified'] });
+      const budgetNote = '<p class="finder-results__note">Showing phones priced at or below PKR ' + formatPrice(maxBudget) + '. Phones with unverified prices are shown separately and are not assumed to fit your budget.</p>';
+      const pricedMarkup = scored.length
+        ? '<h3 class="finder-results__heading">Recommended phones (' + scored.length + ')</h3><div class="finder-phone-grid">' + scored.map(card).join('') + '</div>'
+        : '<div class="empty-state"><p class="empty-state__title">No priced matches found</p><p class="empty-state__desc">Increase your budget or clear some priorities. You can still explore phones with unverified prices below.</p></div>';
+      const unknownMarkup = unknown.length
+        ? '<h3 class="finder-results__heading">Explore phones with unverified prices</h3><div class="finder-phone-grid">' + unknown.map(unknownCard).join('') + '</div>'
+        : '';
+      resultsEl.innerHTML = budgetNote + pricedMarkup + unknownMarkup;
     });
   }
 
