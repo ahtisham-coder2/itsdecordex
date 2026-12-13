@@ -56,6 +56,7 @@
         <li><a href="${toPages}videos.html" class="nav-mobile__link">Videos</a></li>
         <li><a href="${toPages}reviews.html" class="nav-mobile__link">Reviews</a></li>
         <li><a href="${toPages}finder.html" class="nav-mobile__link">Phone Finder</a></li>
+        <li><a href="${toPages}compare.html" class="nav-mobile__link">Compare</a></li>
         <li><a href="${toPages}gadgets.html" class="nav-mobile__link">Gadgets</a></li>
         <li><a href="${toPages}achievements.html" class="nav-mobile__link">Achievements</a></li>
         <li><a href="${toPages}giveaways.html" class="nav-mobile__link">Giveaways</a></li>
