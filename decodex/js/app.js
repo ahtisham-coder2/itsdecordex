@@ -458,7 +458,12 @@
     if (slider) slider.addEventListener('input', () => syncBudget(slider.value));
     if (budgetInput) {
       budgetInput.addEventListener('input', () => {
-        if (budgetInput.value !== '') syncBudget(budgetInput.value);
+        const amount = Number(budgetInput.value);
+        if (budgetInput.value !== '' && Number.isFinite(amount) && amount >= minBudget && amount <= maxBudget) {
+          if (slider) slider.value = String(amount);
+          if (display) display.textContent = 'Up to PKR ' + formatPrice(amount);
+          presets.forEach((button) => button.classList.toggle('active', Number(button.dataset.budget) === amount));
+        }
       });
       budgetInput.addEventListener('change', () => syncBudget(budgetInput.value));
     }
