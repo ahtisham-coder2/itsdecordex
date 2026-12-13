@@ -3,16 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DecodeX Gadgets — earbuds, smartwatches, accessories and more.">
-    <meta name="theme-color" content="#f8fafc">
-<link rel="canonical" href="https://itsdecordex.vercel.app/pages/gadgets.html">
-  <title>Gadgets — DecodeX</title>
+  <meta name="description" content="DecodeX gadget coverage — earbuds, audio accessories and practical hands-on tech notes.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://itsdecordex.vercel.app/pages/gadgets.html">
+  <title>Gadgets & Accessories — DecodeX</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%233b82f6' rx='20' width='100' height='100'/><text x='50' y='68' font-size='50' font-weight='bold' fill='white' text-anchor='middle' font-family='system-ui'>X</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .gadget-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,56px);align-items:center;background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-2xl);padding:clamp(18px,4vw,36px);box-shadow:var(--shadow-sm)}
+    .gadget-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+    .gadget-gallery img{width:100%;height:100%;min-height:190px;max-height:360px;object-fit:cover;border-radius:var(--radius-xl);background:#f3eee8}
+    .gadget-gallery img:first-child{grid-column:1/-1;max-height:420px}
+    .gadget-copy h2{font-size:clamp(1.55rem,3vw,2.3rem);margin:12px 0}
+    .gadget-copy p{color:var(--color-text-secondary);line-height:1.75}
+    .gadget-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+    .gadget-spec{padding:13px;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-bg-secondary)}
+    .gadget-spec strong{display:block;font-size:1.1rem;color:var(--color-text-primary)}
+    .gadget-spec span{font-size:var(--fs-xs);color:var(--color-text-muted)}
+    .gadget-note{font-size:var(--fs-xs);color:var(--color-text-muted);margin-top:14px}
+    .gadget-category{overflow:hidden}
+    .gadget-category img{width:100%;height:190px;object-fit:contain;background:var(--color-bg-secondary);padding:14px}
+    .gadget-category .card__body{padding:20px}
+    @media(max-width:760px){.gadget-feature{grid-template-columns:1fr}.gadget-gallery img{min-height:145px}.gadget-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
 </head>
 <body>
   <div id="site-header"></div>
@@ -20,20 +39,56 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-header__eyebrow">Gadgets</span>
+          <span class="section-header__eyebrow">DecodeX Gear Desk</span>
           <h1 class="section-header__title">Gadgets & accessories</h1>
-          <p class="section-header__desc">Earbuds, smartwatches, laptops, gaming devices and more. Data-driven structure ready for expansion.</p>
+          <p class="section-header__desc">Real product coverage, useful specifications and clear source links — no made-up catalogue entries.</p>
         </div>
-        <div class="mascot-note mascot-note--wide" aria-label="DecodeX gadgets mascot">
-          <img src="../assets/images/poses/pose-53.webp" alt="DecodeX mascot presenting a device" class="page-mascot page-mascot--compact" width="380" height="256" loading="lazy">
-          <p>Explore useful tech accessories and upcoming gadget coverage.</p>
+        <div class="mascot-note mascot-note--wide" aria-label="DecodeX gadget presenter">
+          <img src="../assets/images/poses/pose-53.webp" alt="DecodeX mascot presenting a gadget" class="page-mascot page-mascot--compact" width="380" height="256" loading="lazy">
+          <p>Small gadgets. Clear details. Practical tech, made simple.</p>
+        </div>
+
+        <article class="gadget-feature">
+          <div class="gadget-gallery">
+            <img src="https://static2.realme.net/images/realme-buds-t500-pro-harry-potter-edition/17877983351837206382ba2b94f8aa9ad7b6d2f9d4e73.webp" alt="realme Buds T500 Pro Harry Potter Edition product and case" loading="lazy">
+            <img src="https://static2.realme.net/images/realme-buds-t500-pro-harry-potter-edition/17877983496027a7e49e34c4b4f1195ef7415884bc84d.webp" alt="realme Buds T500 Pro Harry Potter Edition product detail" loading="lazy">
+          </div>
+          <div class="gadget-copy">
+            <span class="badge badge--success">Featured gadget</span>
+            <h2>realme Buds T500 Pro Harry Potter Edition</h2>
+            <p>A themed special edition with Hogwarts-inspired case styling, custom sounds and a matching trunk-style protective case. The audio hardware is shared with the standard T500 Pro.</p>
+            <div class="gadget-specs">
+              <div class="gadget-spec"><strong>50dB</strong><span>Claimed ANC</span></div>
+              <div class="gadget-spec"><strong>12.4mm</strong><span>Dynamic drivers</span></div>
+              <div class="gadget-spec"><strong>56 hours</strong><span>Claimed total playback</span></div>
+              <div class="gadget-spec"><strong>Bluetooth 6.1</strong><span>Connectivity</span></div>
+              <div class="gadget-spec"><strong>IP55</strong><span>Dust & water resistance</span></div>
+              <div class="gadget-spec"><strong>6 microphones</strong><span>Call noise reduction</span></div>
+            </div>
+            <a class="btn btn--primary" href="https://www.realme.com/global/realme-buds-t500-pro-harry-potter-edition" target="_blank" rel="noopener">Official product details</a>
+            <p class="gadget-note">Specifications are manufacturer claims and may vary by region, settings and usage. Images: realme official product page.</p>
+          </div>
+        </article>
+
+        <div class="section-header" style="margin-top:clamp(48px,7vw,76px)">
+          <span class="section-header__eyebrow">Explore</span>
+          <h2 class="section-header__title">More gadget coverage</h2>
+          <p class="section-header__desc">The categories below are ready for future hands-on reviews. Only products with verified details are listed as featured.</p>
         </div>
         <div class="grid grid--3">
-          <div class="card"><div class="card__body"><span class="badge">Earbuds</span><h3 class="card__title" style="margin-top:var(--space-3)">Coming soon</h3><p class="card__desc">Wireless earbuds reviews and comparisons will appear here.</p></div></div>
-          <div class="card"><div class="card__body"><span class="badge">Smartwatches</span><h3 class="card__title" style="margin-top:var(--space-3)">Coming soon</h3><p class="card__desc">Wearable coverage and recommendations.</p></div></div>
-          <div class="card"><div class="card__body"><span class="badge">Accessories</span><h3 class="card__title" style="margin-top:var(--space-3)">Coming soon</h3><p class="card__desc">Chargers, cases, power banks and more.</p></div></div>
+          <article class="card gadget-category">
+            <img src="../assets/images/poses/pose-21.webp" alt="DecodeX mascot showing wireless audio" loading="lazy">
+            <div class="card__body"><span class="badge">Audio</span><h3 class="card__title">Earbuds & headphones</h3><p class="card__desc">ANC, sound, call quality, battery and comfort.</p><a href="videos.html" class="btn btn--outline btn--sm">Watch gadget videos</a></div>
+          </article>
+          <article class="card gadget-category">
+            <img src="../assets/images/poses/pose-34.webp" alt="DecodeX mascot presenting wearable technology" loading="lazy">
+            <div class="card__body"><span class="badge">Wearables</span><h3 class="card__title">Smartwatches & bands</h3><p class="card__desc">Health features, notifications, battery and app support.</p><span class="text-muted" style="font-size:var(--fs-xs)">More verified reviews coming</span></div>
+          </article>
+          <article class="card gadget-category">
+            <img src="../assets/images/poses/pose-12.webp" alt="DecodeX mascot presenting tech accessories" loading="lazy">
+            <div class="card__body"><span class="badge">Accessories</span><h3 class="card__title">Chargers & accessories</h3><p class="card__desc">Charging, cables, power banks and everyday add-ons.</p><span class="text-muted" style="font-size:var(--fs-xs)">More verified reviews coming</span></div>
+          </article>
         </div>
-        <p class="text-center text-muted" style="margin-top:var(--space-8);font-size:var(--fs-sm)">Demo placeholders — add gadget data in the same modular style as phones.</p>
       </div>
     </section>
   </main>
