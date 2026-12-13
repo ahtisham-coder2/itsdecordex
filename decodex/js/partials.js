@@ -65,6 +65,7 @@
         <a href="https://www.tiktok.com/@itsdecordex" class="footer-social" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
         <a href="https://www.instagram.com/itsdecordex" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
         <a href="https://youtube.com/@itsdecordex" class="footer-social" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        <a href="https://www.facebook.com/share/14vosU4dHye/" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
       </div>
     </nav>
   `;
@@ -83,6 +84,7 @@
               <a href="https://www.tiktok.com/@itsdecordex?_r=1&_t=ZS-99oCHNzu2J3" class="footer-social" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
               <a href="https://www.instagram.com/itsdecordex" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
               <a href="https://youtube.com/@itsdecordex?si=nItkzvrAOrkA65Is" class="footer-social" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+              <a href="https://www.facebook.com/share/14vosU4dHye/" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
               <a href="https://www.linkedin.com/in/muhammad-ahtisham-mukhtar-68341a3a6" class="footer-social" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
             </div>
           </div>
