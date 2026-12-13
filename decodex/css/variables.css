@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   /* Color Tokens - Dark Theme (Default) */
   --color-bg-primary: #0a0e1a;
   --color-bg-secondary: #0f1525;
@@ -127,6 +128,7 @@
 
 /* Light Theme */
 [data-theme="light"] {
+  color-scheme: light;
   --color-bg-primary: #f8fafc;
   --color-bg-secondary: #ffffff;
   --color-bg-tertiary: #f1f5f9;
@@ -168,6 +170,10 @@
   --shadow-glow: 0 0 25px var(--color-accent-glow);
   --shadow-glow-sm: 0 0 12px var(--color-accent-glow);
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--color-border);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 /* Reduced Motion */
