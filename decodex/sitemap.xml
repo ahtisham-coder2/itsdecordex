@@ -9,6 +9,9 @@
   <url><loc>https://itsdecordex.vercel.app/pages/gadgets.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://itsdecordex.vercel.app/pages/achievements.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://itsdecordex.vercel.app/pages/giveaways.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://itsdecordex.vercel.app/pages/blog.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/blog.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/blog-choose-phone.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/blog-phone-specs.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://itsdecordex.vercel.app/pages/blog-android-security.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://itsdecordex.vercel.app/pages/contact.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>
