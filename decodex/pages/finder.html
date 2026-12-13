@@ -49,8 +49,21 @@
 
           <div class="budget-range">
             <label for="budget-slider">Maximum budget (PKR)</label>
-            <input type="range" id="budget-slider" min="40000" max="500000" step="10000" value="250000">
-            <div id="budget-display" class="budget-display">Up to PKR 250,000</div>
+            <div class="finder-budget-controls">
+              <input type="range" id="budget-slider" min="10000" max="1500000" step="5000" value="250000" aria-label="Maximum budget slider">
+              <label class="finder-budget-number" for="budget-input">Your maximum budget (PKR)
+                <input type="number" id="budget-input" min="10000" max="1500000" step="1000" value="250000" inputmode="numeric">
+              </label>
+            </div>
+            <div class="finder-budget-presets" aria-label="Quick budget choices">
+              <button type="button" data-budget="50000">50K</button>
+              <button type="button" data-budget="100000">100K</button>
+              <button type="button" data-budget="150000">150K</button>
+              <button type="button" data-budget="250000">250K</button>
+              <button type="button" data-budget="500000">500K</button>
+              <button type="button" data-budget="1000000">1M</button>
+            </div>
+            <div id="budget-display" class="budget-display" aria-live="polite">Up to PKR 250,000</div>
           </div>
 
           <button type="submit" class="btn btn--primary btn--lg" style="width:100%">Find matches</button>
