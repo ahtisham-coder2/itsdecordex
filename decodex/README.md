@@ -38,11 +38,13 @@ decodex/
 - Accessibility: focus states, ARIA, reduced motion
 - SEO: meta, OG, JSON-LD, sitemap, robots
 
-## Deploy (GitHub Pages)
+## Deploy (Vercel)
 
-1. Push this folder to a repository (e.g. `decodex`).
-2. Settings → Pages → Deploy from branch `/` (or `/docs` if you move files).
-3. Update canonical URLs in HTML and `sitemap.xml` to your real domain.
+The production site is hosted at `https://itsdecordex.vercel.app/`.
+
+1. Keep the `decodex/` folder as the configured Vercel Root Directory.
+2. Deploy the connected GitHub repository from the `main` branch.
+3. Keep canonical URLs, `robots.txt`, and `sitemap.xml` aligned with the production domain.
 
 ## Extend content
 
