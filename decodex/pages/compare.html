@@ -24,11 +24,12 @@
           <p class="section-header__desc">Compare the key specifications side by side. Prices are shown only when a recent Pakistan source is available.</p>
         </div>
         <div class="flex-center gap-4" style="margin-bottom:var(--space-8);flex-wrap:wrap">
-          <select id="phone-a" class="compare-select" style="padding:0.75rem 1rem;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-primary)"></select>
+          <select id="phone-a" aria-label="First phone" class="compare-select" style="padding:0.75rem 1rem;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-primary)"></select>
           <span style="color:var(--color-text-muted)">vs</span>
-          <select id="phone-b" class="compare-select" style="padding:0.75rem 1rem;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-primary)"></select>
+          <select id="phone-b" aria-label="Second phone" class="compare-select" style="padding:0.75rem 1rem;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-primary)"></select>
           <button id="run-compare" class="btn btn--primary">Compare</button>
         </div>
+        <p id="compare-status" class="text-muted" role="status" aria-live="polite"></p>
         <div id="compare-output"></div>
       </div>
     </section>
@@ -40,7 +41,7 @@
   <script src="../js/app.js"></script>
   <script>
     (function(){
-      const a=document.getElementById('phone-a'), b=document.getElementById('phone-b'), out=document.getElementById('compare-output');
+      const a=document.getElementById('phone-a'), b=document.getElementById('phone-b'), out=document.getElementById('compare-output'), status=document.getElementById('compare-status');
       if(!window.PHONES_DATA) return;
       const opts=window.PHONES_DATA.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
       a.innerHTML=opts; b.innerHTML=opts;
@@ -48,7 +49,17 @@
       b.value = "realme-15-pro";
       document.getElementById('run-compare').addEventListener('click',()=>{
         const pa=window.PHONES_DATA.find(x=>x.id===a.value), pb=window.PHONES_DATA.find(x=>x.id===b.value);
-        if(!pa||!pb) return;
+        if(!pa||!pb) {
+          if(status) status.textContent='Please select two available phones.';
+          out.innerHTML='';
+          return;
+        }
+        if(pa.id===pb.id) {
+          if(status) status.textContent='Choose two different phones to compare.';
+          out.innerHTML='';
+          return;
+        }
+        if(status) status.textContent='';
         const rows=[
           ['Price (PKR)', (pa.pricePKR ? 'PKR '+pa.pricePKR.toLocaleString() : 'Not verified') + (pa.priceChecked ? ' · checked '+pa.priceChecked : ''), (pb.pricePKR ? 'PKR '+pb.pricePKR.toLocaleString() : 'Not verified') + (pb.priceChecked ? ' · checked '+pb.priceChecked : '')],
           ['Display', pa.display.size+' '+pa.display.refreshRate, pb.display.size+' '+pb.display.refreshRate],
