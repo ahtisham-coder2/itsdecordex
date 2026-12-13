@@ -132,6 +132,25 @@
   if (headerMount) headerMount.outerHTML = headerHTML;
   if (footerMount) footerMount.outerHTML = footerHTML;
 
+  // Shared utility controls: keep behaviour consistent on every page.
+  if (!document.getElementById('scroll-progress')) {
+    const progress = document.createElement('div');
+    progress.id = 'scroll-progress';
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(progress, document.body.firstChild);
+  }
+
+  if (!document.getElementById('back-to-top')) {
+    const backToTop = document.createElement('button');
+    backToTop.id = 'back-to-top';
+    backToTop.className = 'back-to-top';
+    backToTop.type = 'button';
+    backToTop.setAttribute('aria-label', 'Back to top');
+    backToTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+    document.body.appendChild(backToTop);
+  }
+
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
