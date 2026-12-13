@@ -89,7 +89,7 @@
               <img src="${p.image}" alt="${p.name}" style="border-radius:var(--radius-xl);width:100%;max-width:320px" width="320" height="320">
               <div class="phone-card__price" style="margin-top:var(--space-4)">${p.pricePKR ? `PKR ${p.pricePKR.toLocaleString()}` : 'Price not verified'}</div>
               <p class="phone-card__price-note">${p.priceChecked ? `Checked ${p.priceChecked} · <a href="${p.priceSource}" target="_blank" rel="noopener">Price source</a>` : 'Current price not verified'} · ${p.availability}</p>
-              <p class="phone-card__price-note"><a href="${p.sourceUrl || p.priceSource || '#'}" target="_blank" rel="noopener">Specification source</a></p>
+              ${p.sourceUrl ? `<p class="phone-card__price-note"><a href="${p.sourceUrl}" target="_blank" rel="noopener">Specification source</a></p>` : '<p class="phone-card__price-note">Specification source not linked yet</p>'}
             </div>
             <div>
               <span class="badge">${p.brand}</span>
