@@ -40,7 +40,8 @@
       if(!window.PHONES_DATA) return;
       const opts=window.PHONES_DATA.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
       a.innerHTML=opts; b.innerHTML=opts;
-      if(window.PHONES_DATA[1]) b.value=window.PHONES_DATA[1].id;
+      a.value = "infinix-note-60-pro";
+      b.value = "realme-15-pro";
       document.getElementById('run-compare').addEventListener('click',()=>{
         const pa=window.PHONES_DATA.find(x=>x.id===a.value), pb=window.PHONES_DATA.find(x=>x.id===b.value);
         if(!pa||!pb) return;
