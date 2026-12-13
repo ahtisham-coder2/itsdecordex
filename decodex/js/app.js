@@ -620,7 +620,6 @@
     initBackToTop();
     initSearch();
     initVideoCarousel();
-        initVideoCarousel();
     initVideoModal();
     renderVideos();
     renderFeaturedPhones();
