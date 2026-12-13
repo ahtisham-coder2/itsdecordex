@@ -529,6 +529,30 @@
     const form = document.getElementById('contact-form');
     if (!form) return;
 
+    const fallback = document.getElementById('contact-fallback');
+    const fallbackLink = document.getElementById('contact-fallback-link');
+
+    function revealEmailFallback() {
+      if (!fallback || !fallbackLink) return;
+      const subject = form.querySelector('#subject')?.value || 'DecodeX enquiry';
+      const body = [
+        'Name: ' + (form.querySelector('#name')?.value || ''),
+        'Email: ' + (form.querySelector('#email')?.value || ''),
+        'Category: ' + (form.querySelector('#category')?.value || ''),
+        '',
+        form.querySelector('#message')?.value || ''
+      ].join('\\n');
+      fallbackLink.href = 'mailto:itsdecordex@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      fallback.hidden = false;
+    }
+
+    form.addEventListener('input', () => {
+      form.querySelectorAll('.form-group.has-error').forEach((group) => {
+        const field = group.querySelector('input, select, textarea');
+        if (field && field.value.trim()) group.classList.remove('has-error');
+      });
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fields = ['name', 'email', 'category', 'subject', 'message'];
@@ -575,14 +599,18 @@
           showToast('Message sent successfully. Thank you for contacting DecodeX!', 'success');
           form.reset();
           form.querySelectorAll('.has-error').forEach((group) => group.classList.remove('has-error'));
+          if (fallback) fallback.hidden = true;
         } else if (/activat/i.test(result.message || '')) {
-          showToast('One-time setup required: check itsdecordex@gmail.com and activate the FormSubmit form.', 'error', 7000);
+          showToast('The contact service needs its one-time email activation. You can send this message directly by email below.', 'error', 7000);
+          revealEmailFallback();
         } else {
-          showToast('Message could not be sent. Please try again or email itsdecordex@gmail.com.', 'error', 6000);
+          showToast('Message could not be sent. Use the direct email option below.', 'error', 6000);
+          revealEmailFallback();
         }
       } catch (error) {
         console.error('DecodeX contact form submission failed:', error);
-        showToast('Connection problem. Please try again or email itsdecordex@gmail.com.', 'error', 6000);
+        showToast('Connection problem. Use the direct email option below.', 'error', 6000);
+        revealEmailFallback();
       } finally {
         btn.disabled = false;
         btn.textContent = 'Send Message';
