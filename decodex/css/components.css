@@ -1765,3 +1765,151 @@
   .hero-stat__value { font-size: .86rem !important; }
   .hero-ctas .btn { font-size: .87rem !important; }
 }
+
+
+/* ========== PHONE FINDER RESULTS — responsive catalogue cards ========== */
+.finder-budget-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+  gap: var(--space-4);
+  align-items: end;
+}
+.finder-budget-number {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+.finder-budget-number input {
+  width: 100%;
+  min-width: 0;
+  padding: .75rem .85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--fs-base);
+}
+.finder-budget-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.finder-budget-presets button {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: .4rem .75rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-tertiary);
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.finder-budget-presets button.active,
+.finder-budget-presets button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.finder-results__note {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+.finder-results__heading {
+  margin: var(--space-7) 0 var(--space-4);
+  font-size: var(--fs-lg);
+}
+.finder-phone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.finder-phone-card {
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-card);
+}
+.finder-phone-card__image {
+  min-width: 0;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-tertiary);
+}
+.finder-phone-card__image img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+.finder-phone-card__image.image-missing::after {
+  content: "Phone image unavailable";
+  padding: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.finder-phone-card__content { min-width: 0; }
+.finder-phone-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.finder-match-score {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+.finder-phone-card h3 {
+  margin: .25rem 0 var(--space-2);
+  font-size: var(--fs-md);
+  line-height: 1.3;
+}
+.finder-phone-card__price {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-weight: var(--fw-bold);
+}
+.finder-phone-card__meta,
+.finder-phone-card__reasons {
+  margin: .2rem 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+.finder-phone-card__reasons { color: var(--color-text-secondary); }
+.finder-phone-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+@media (max-width: 700px) {
+  .finder-phone-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .finder-panel { padding: var(--space-4); }
+  .finder-budget-controls { grid-template-columns: 1fr; }
+  .finder-phone-card {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .finder-phone-card__image { min-height: 132px; }
+  .finder-phone-card__image img { height: 132px; }
+}
