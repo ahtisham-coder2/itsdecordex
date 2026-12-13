@@ -21,7 +21,7 @@
   // ---------- Theme: Light mode ----------
   function initTheme() {
     document.documentElement.setAttribute('data-theme', 'light');
-    try { localStorage.setItem('decodex-theme-v3', 'light'); } catch (_) {}
+    document.documentElement.style.colorScheme = 'light';
   }
     function initNavDropdown() {
     const dropdown = document.querySelector('.nav-dropdown');
@@ -88,7 +88,8 @@
     if (!bar) return;
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+      const pct = Math.min(100, Math.max(0, (h.scrollTop / maxScroll) * 100));
       bar.style.width = pct + '%';
     }, { passive: true });
   }
@@ -130,25 +131,49 @@
 
   // ---------- Global Search ----------
   function initSearch() {
-    const overlay = document.getElementById('search-overlay');
-    const input = document.getElementById('search-input');
-    const results = document.getElementById('search-results');
-    const openBtns = document.querySelectorAll('[data-search-open]');
-    const closeBtn = document.getElementById('search-close');
+    let overlay = document.getElementById('search-overlay');
 
-    if (!overlay || !input) return;
+    // Some lightweight pages intentionally omit the search markup.
+    // Create it here so the shared header search works consistently everywhere.
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'search-overlay';
+      overlay.className = 'search-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Site search');
+      overlay.innerHTML = `
+        <div class="search-modal">
+          <div class="search-input-wrap">
+            <input type="search" id="search-input" placeholder="Search phones, videos, pages…" autocomplete="off" aria-label="Search">
+            <button type="button" id="search-close" class="btn btn--ghost btn--sm" aria-label="Close search">Close</button>
+          </div>
+          <div id="search-results" class="search-results" aria-live="polite"></div>
+        </div>`;
+      document.body.appendChild(overlay);
+    }
+
+    const input = overlay.querySelector('#search-input');
+    const results = overlay.querySelector('#search-results');
+    const openBtns = document.querySelectorAll('[data-search-open]');
+    const closeBtn = overlay.querySelector('#search-close');
+    if (!input || !results) return;
+
+    let previouslyFocused = null;
 
     function openSearch() {
+      previouslyFocused = document.activeElement;
       overlay.classList.add('open');
       input.value = '';
       results.innerHTML = '<div class="search-empty">Type to search phones, videos, reviews…</div>';
-      setTimeout(() => input.focus(), 100);
       document.body.style.overflow = 'hidden';
+      input.focus();
     }
 
     function closeSearch() {
       overlay.classList.remove('open');
       document.body.style.overflow = '';
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') previouslyFocused.focus();
     }
 
     openBtns.forEach((btn) => btn.addEventListener('click', openSearch));
@@ -367,19 +392,33 @@
     `).join('');
 
     grid.querySelectorAll('[data-fav]').forEach((btn) => {
+      const id = btn.getAttribute('data-fav');
+      let saved = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem('decodex-favs') || '[]');
+        if (Array.isArray(parsed)) saved = parsed;
+      } catch (_) {}
+      const isSaved = saved.includes(id);
+      btn.textContent = isSaved ? '♥' : '♡';
+      btn.setAttribute('aria-pressed', String(isSaved));
+
       btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-fav');
-        let favs = JSON.parse(localStorage.getItem('decodex-favs') || '[]');
-        if (favs.includes(id)) {
-          favs = favs.filter((x) => x !== id);
-          btn.textContent = '♡';
-          showToast('Removed from favourites');
-        } else {
-          favs.push(id);
-          btn.textContent = '♥';
-          showToast('Saved to favourites');
+        let favs = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem('decodex-favs') || '[]');
+          if (Array.isArray(parsed)) favs = parsed;
+        } catch (_) {}
+
+        const nowSaved = !favs.includes(id);
+        favs = nowSaved ? [...favs, id] : favs.filter((x) => x !== id);
+        try {
+          localStorage.setItem('decodex-favs', JSON.stringify(favs));
+          btn.textContent = nowSaved ? '♥' : '♡';
+          btn.setAttribute('aria-pressed', String(nowSaved));
+          showToast(nowSaved ? 'Saved to favourites' : 'Removed from favourites');
+        } catch (_) {
+          showToast('Your browser could not save favourites.', 'error');
         }
-        localStorage.setItem('decodex-favs', JSON.stringify(favs));
       });
     });
   }
@@ -392,10 +431,11 @@
 
     const chips = form.querySelectorAll('.criteria-chip');
     chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('active');
-        const input = chip.querySelector('input');
-        if (input) input.checked = chip.classList.contains('active');
+      const input = chip.querySelector('input');
+      if (!input) return;
+      chip.classList.toggle('active', input.checked);
+      input.addEventListener('change', () => {
+        chip.classList.toggle('active', input.checked);
       });
     });
 
@@ -412,49 +452,53 @@
       const selected = Array.from(form.querySelectorAll('.criteria-chip.active')).map((c) => c.dataset.criteria);
       const maxBudget = budgetSlider ? Number(budgetSlider.value) : 500000;
 
+      const weights = {
+        gaming: 25, camera: 25, battery: 20, performance: 25,
+        display: 15, budget: 20, 'content-creation': 20, 'daily-use': 10
+      };
+
       const scored = window.PHONES_DATA
         .filter((p) => Number.isFinite(p.pricePKR) && p.pricePKR <= maxBudget)
         .map((p) => {
-          let score = 0;
+          const categories = Array.isArray(p.categories) ? p.categories : [];
+          let earned = 0;
           const reasons = [];
-          if (selected.includes('gaming') && (p.categories.includes('gaming') || p.categories.includes('performance'))) {
-            score += 25;
-            reasons.push('Strong performance for gaming');
-          }
-          if (selected.includes('camera') && p.categories.includes('camera')) {
-            score += 25;
-            reasons.push('Excellent camera system');
-          }
-          if (selected.includes('battery') && (p.categories.includes('battery') || parseInt(p.battery) >= 5000)) {
-            score += 20;
-            reasons.push('Solid battery capacity');
-          }
-          if (selected.includes('performance') && (p.categories.includes('performance') || p.categories.includes('flagship'))) {
-            score += 25;
-            reasons.push('High-end chipset');
-          }
-          if (selected.includes('display') && p.categories.includes('display')) {
-            score += 15;
-            reasons.push('Premium display');
-          }
-          if (selected.includes('budget') && p.pricePKR < 80000) {
-            score += 20;
-            reasons.push('Budget-friendly');
-          }
-          if (selected.includes('content-creation') && (p.categories.includes('content-creation') || p.categories.includes('camera'))) {
-            score += 20;
-            reasons.push('Great for content creation');
-          }
-          if (selected.includes('daily-use')) {
-            score += 10;
-            reasons.push('Reliable for daily use');
-          }
-          if (selected.length === 0) score = 50;
-          score = Math.min(100, Math.round(score));
+          const matches = {
+            gaming: categories.includes('gaming') || categories.includes('performance'),
+            camera: categories.includes('camera'),
+            battery: categories.includes('battery') || parseInt(p.battery, 10) >= 5000,
+            performance: categories.includes('performance') || categories.includes('flagship'),
+            display: categories.includes('display'),
+            budget: p.pricePKR < 80000,
+            'content-creation': categories.includes('content-creation') || categories.includes('camera'),
+            'daily-use': categories.includes('daily-use') || categories.includes('value')
+          };
+          const labels = {
+            gaming: 'Strong performance for gaming',
+            camera: 'Camera-focused option',
+            battery: 'Battery-focused option',
+            performance: 'Strong chipset category',
+            display: 'Display-focused option',
+            budget: 'Budget-friendly',
+            'content-creation': 'Suitable for content creation',
+            'daily-use': 'Tagged for everyday use'
+          };
+
+          selected.forEach((criterion) => {
+            if (matches[criterion]) {
+              earned += weights[criterion] || 0;
+              reasons.push(labels[criterion] || criterion);
+            }
+          });
+
+          const possible = selected.reduce((sum, criterion) => sum + (weights[criterion] || 0), 0);
+          const score = selected.length ? (possible ? Math.round((earned / possible) * 100) : 0) : 50;
+          if (!selected.length) reasons.push('Within your selected budget');
+
           return { phone: p, score, reasons };
         })
-        .filter((x) => x.score > 30)
-        .sort((a, b) => b.score - a.score)
+        .filter((item) => !selected.length || item.score > 0)
+        .sort((a, b) => b.score - a.score || a.phone.pricePKR - b.phone.pricePKR)
         .slice(0, 6);
 
       if (scored.length === 0) {
@@ -550,15 +594,17 @@
   function initAnnouncement() {
     const banner = document.getElementById('announcement-banner');
     if (!banner) return;
-    if (localStorage.getItem('decodex-announcement-dismissed') === '1') {
-      banner.remove();
-      return;
-    }
+    try {
+      if (localStorage.getItem('decodex-announcement-dismissed') === '1') {
+        banner.remove();
+        return;
+      }
+    } catch (_) {}
     const close = banner.querySelector('.announcement-banner__close');
     if (close) {
       close.addEventListener('click', () => {
         banner.remove();
-        localStorage.setItem('decodex-announcement-dismissed', '1');
+        try { localStorage.setItem('decodex-announcement-dismissed', '1'); } catch (_) {}
       });
     }
   }
