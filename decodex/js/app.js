@@ -647,7 +647,10 @@
         if (path.endsWith('/') || path.endsWith('index.html') || path.endsWith('decodex')) {
           link.classList.add('active');
         }
-      } else if (path.includes(href.replace('../', '').replace('pages/', ''))) {
+      } else if (
+        path.includes(href.replace('../', '').replace('pages/', '')) ||
+        (href.endsWith('blog.html') && path.includes('/pages/blog-'))
+      ) {
         link.classList.add('active');
       }
     });
