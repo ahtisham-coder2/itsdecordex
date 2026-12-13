@@ -25,7 +25,7 @@
         <div class="section-header">
           <span class="section-header__eyebrow">Reviews</span>
           <h1 class="section-header__title">Phone reviews</h1>
-          <p class="section-header__desc">Detailed specs, pros & cons, and DecodeX verdicts. All prices in PKR — price may vary.</p>
+          <p class="section-header__desc">Phone specifications, pros & cons, and DecodeX verdicts. Pakistan prices show a source and last-check date where available; older prices are marked unverified.</p>
         </div>
         <div class="flex-between" style="margin-bottom:var(--space-6);flex-wrap:wrap;gap:var(--space-3)">
           <a href="finder.html" class="btn btn--primary btn--sm">Phone Finder</a>
@@ -63,9 +63,9 @@
           <div class="phone-card__body">
             <span class="phone-card__brand">${p.brand}</span>
             <h2 class="phone-card__name" style="font-size:var(--fs-lg)">${p.name}</h2>
-            <div class="phone-card__rating"><span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span> <span style="font-size:var(--fs-xs);color:var(--color-text-muted)">${p.rating}</span></div>
-            <div class="phone-card__price">PKR ${p.pricePKR.toLocaleString()}</div>
-            <p class="phone-card__price-note">Price may vary</p>
+            ${p.rating != null ? `<div class="phone-card__rating"><span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span> <span style="font-size:var(--fs-xs);color:var(--color-text-muted)">${p.rating} user rating</span></div>` : ''}
+            <div class="phone-card__price">${p.pricePKR ? `PKR ${p.pricePKR.toLocaleString()}` : 'Price not verified'}</div>
+            <p class="phone-card__price-note">${p.priceChecked ? `Checked ${p.priceChecked} · <a href="${p.priceSource}" target="_blank" rel="noopener">Source</a>` : 'Older listing — current price not verified'}</p>
             <div class="phone-card__specs">
               <span class="tag">${p.display.size}</span>
               <span class="tag">${p.chipset.split(' ').slice(0,2).join(' ')}</span>
@@ -87,8 +87,9 @@
           <div class="grid grid--2" style="gap:var(--space-8);align-items:start">
             <div>
               <img src="${p.image}" alt="${p.name}" style="border-radius:var(--radius-xl);width:100%;max-width:320px" width="320" height="320">
-              <div class="phone-card__price" style="margin-top:var(--space-4)">PKR ${p.pricePKR.toLocaleString()}</div>
-              <p class="phone-card__price-note">Price may vary · ${p.availability}</p>
+              <div class="phone-card__price" style="margin-top:var(--space-4)">${p.pricePKR ? `PKR ${p.pricePKR.toLocaleString()}` : 'Price not verified'}</div>
+              <p class="phone-card__price-note">${p.priceChecked ? `Checked ${p.priceChecked} · <a href="${p.priceSource}" target="_blank" rel="noopener">Price source</a>` : 'Current price not verified'} · ${p.availability}</p>
+              <p class="phone-card__price-note"><a href="${p.sourceUrl || p.priceSource || '#'}" target="_blank" rel="noopener">Specification source</a></p>
             </div>
             <div>
               <span class="badge">${p.brand}</span>
