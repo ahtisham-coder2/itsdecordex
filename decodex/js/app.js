@@ -19,12 +19,12 @@
   }
 
   // ---------- Theme ----------
-  const THEME_KEY = 'decodex-theme';
+  const THEME_KEY = 'decodex-theme-v2';
 
   function getPreferredTheme() {
     const stored = localStorage.getItem(THEME_KEY);
     if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return 'light';
   }
 
   function setTheme(theme) {
@@ -48,11 +48,6 @@
         setTheme(current === 'dark' ? 'light' : 'dark');
       });
     }
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      if (!localStorage.getItem(THEME_KEY)) {
-        setTheme(e.matches ? 'light' : 'dark');
-      }
-    });
   }
   function initNavDropdown() {
     const dropdown = document.querySelector('.nav-dropdown');
