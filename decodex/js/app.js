@@ -367,7 +367,7 @@
   function renderFeaturedPhones() {
     const grid = document.getElementById('featured-phones');
     if (!grid || !window.PHONES_DATA) return;
-    const featured = window.PHONES_DATA.slice(0, 4);
+    const featured = window.PHONES_DATA.filter((p) => Number.isFinite(p.pricePKR)).slice(0, 4);
     grid.innerHTML = featured.map((p) => `
       <article class="phone-card">
         <div class="phone-card__img">
@@ -376,12 +376,9 @@
         <div class="phone-card__body">
           <span class="phone-card__brand">${p.brand}</span>
           <h3 class="phone-card__name">${p.name}</h3>
-          <div class="phone-card__rating">
-            <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))}</span>
-            <span style="font-size:var(--fs-xs);color:var(--color-text-muted)">${p.rating}</span>
-          </div>
+          ${p.rating != null ? `<div class="phone-card__rating"><span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))}</span><span style="font-size:var(--fs-xs);color:var(--color-text-muted)">${p.rating} <a href="${p.ratingSource}" target="_blank" rel="noopener">user rating source</a></span></div>` : ''}
           <div class="phone-card__price">PKR ${p.pricePKR.toLocaleString()}</div>
-          <p class="phone-card__price-note">Price may vary</p>
+          <p class="phone-card__price-note">${p.priceChecked ? "Checked " + p.priceChecked : "Price may vary"}</p>
           <div class="phone-card__specs">
             <span class="tag">${p.display.size}</span>
             <span class="tag">${p.ram}</span>
