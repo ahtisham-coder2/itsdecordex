@@ -513,21 +513,36 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
 
-      // Integration point: replace with your email service (Formspree, EmailJS, custom backend)
-      // Example: await fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', body: new FormData(form) })
-      // For now we simulate and offer mailto fallback.
-      await new Promise((r) => setTimeout(r, 800));
-
       const data = new FormData(form);
-      const mailto = `mailto:itsdecordex@gmail.com?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(
-        `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nCategory: ${data.get('category')}\n\n${data.get('message')}`
-      )}`;
+      data.append('_subject', `DecodeX Contact: ${data.get('subject')}`);
+      data.append('_replyto', data.get('email'));
+      data.append('_template', 'table');
 
-      showToast('Message prepared! Opening your email client…', 'success');
-      window.location.href = mailto;
-      form.reset();
-      btn.disabled = false;
-      btn.textContent = 'Send Message';
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/itsdecordex@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        const result = await response.json();
+
+        // FormSubmit can return HTTP 200 even when activation or validation fails.
+        if (result.success === true || result.success === 'true') {
+          showToast('Message sent successfully. Thank you for contacting DecodeX!', 'success');
+          form.reset();
+          form.querySelectorAll('.has-error').forEach((group) => group.classList.remove('has-error'));
+        } else if (/activat/i.test(result.message || '')) {
+          showToast('One-time setup required: check itsdecordex@gmail.com and activate the FormSubmit form.', 'error', 7000);
+        } else {
+          showToast('Message could not be sent. Please try again or email itsdecordex@gmail.com.', 'error', 6000);
+        }
+      } catch (error) {
+        console.error('DecodeX contact form submission failed:', error);
+        showToast('Connection problem. Please try again or email itsdecordex@gmail.com.', 'error', 6000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }
     });
   }
 
