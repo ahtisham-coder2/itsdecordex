@@ -523,7 +523,7 @@
             <img src="${p.image || ''}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-missing')">
           </div>
           <div class="finder-phone-card__content">
-            <div class="finder-phone-card__top"><span class="phone-card__brand">${p.brand}</span><span class="finder-match-score">${score}% match</span></div>
+            <div class="finder-phone-card__top"><span class="phone-card__brand">${p.brand}</span><span class="finder-match-score">${score > 0 ? score + "% match" : "Price N/A"}</span></div>
             <h3>${p.name}</h3>
             <div class="finder-phone-card__price">${p.pricePKR ? 'PKR ' + formatPrice(p.pricePKR) : 'Price not verified'}</div>
             <p class="finder-phone-card__meta">${p.ram || 'RAM N/A'} · ${p.storage || 'Storage N/A'} · ${p.battery || 'Battery N/A'}</p>
