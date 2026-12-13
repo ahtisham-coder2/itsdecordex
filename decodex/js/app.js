@@ -477,7 +477,8 @@
             reasons.push('Reliable for daily use');
           }
           if (selected.length === 0) score = 50 + (p.rating * 5);
-          score = Math.min(100, Math.round(score + p.rating * 5));
+          else score += p.rating * 5;
+          score = Math.min(100, Math.round(score));
           return { phone: p, score, reasons };
         })
         .filter((x) => x.score > 30)
@@ -613,6 +614,7 @@
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', () => {
     
+    initTheme();
     initMobileNav();
        initNavDropdown();
     initHeaderScroll();
