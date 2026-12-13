@@ -18,7 +18,7 @@
         <div class="section-header">
           <span class="section-header__eyebrow">Tool</span>
           <h1 class="section-header__title">Compare two phones</h1>
-          <p class="section-header__desc">Side-by-side specs. On mobile, stacked layout for readability. Demo comparison.</p>
+          <p class="section-header__desc">Compare the key specifications side by side. Prices are shown only when a recent Pakistan source is available.</p>
         </div>
         <div class="flex-center gap-4" style="margin-bottom:var(--space-8);flex-wrap:wrap">
           <select id="phone-a" class="form-group" style="padding:0.75rem 1rem;background:var(--color-bg-tertiary);border:1px solid var(--color-border);border-radius:var(--radius-lg);color:var(--color-text-primary)"></select>
@@ -45,7 +45,7 @@
         const pa=window.PHONES_DATA.find(x=>x.id===a.value), pb=window.PHONES_DATA.find(x=>x.id===b.value);
         if(!pa||!pb) return;
         const rows=[
-          ['Price (PKR)', pa.pricePKR.toLocaleString()+' (may vary)', pb.pricePKR.toLocaleString()+' (may vary)'],
+          ['Price (PKR)', (pa.pricePKR ? 'PKR '+pa.pricePKR.toLocaleString() : 'Not verified') + (pa.priceChecked ? ' · checked '+pa.priceChecked : ''), (pb.pricePKR ? 'PKR '+pb.pricePKR.toLocaleString() : 'Not verified') + (pb.priceChecked ? ' · checked '+pb.priceChecked : '')],
           ['Display', pa.display.size+' '+pa.display.refreshRate, pb.display.size+' '+pb.display.refreshRate],
           ['Chipset', pa.chipset, pb.chipset],
           ['RAM', pa.ram, pb.ram],
