@@ -1,15 +1,35 @@
 /**
  * DecodeX Videos Dataset
- * Verified published TikTok videos. Keep only real posts with individual video URLs.
- * Latest entries are shown first.
+ * Published TikTok videos with matching YouTube-generated thumbnails where a
+ * corresponding public YouTube upload is confirmed in Buffer.
  */
 const VIDEOS_DATA = [
+  {
+    id: "v12",
+    title: "Xiaomi 15T Pro vs Xiaomi 17T Pro",
+    platform: "tiktok",
+    url: "https://tiktok.com/@itsdecordex/video/7719151207616400692",
+    thumbnail: "https://i.ytimg.com/vi/MOn5VztXHQY/hqdefault.jpg",
+    category: "Phone Comparison",
+    date: "2026-12-14",
+    description: "Xiaomi 15T Pro aur Xiaomi 17T Pro ka comparison."
+  },
+  {
+    id: "v11",
+    title: "Vivo Y05 vs Infinix Smart 20",
+    platform: "tiktok",
+    url: "https://tiktok.com/@itsdecordex/video/7718761949374270772",
+    thumbnail: "https://i.ytimg.com/vi/vpiK8YpqAsw/hqdefault.jpg",
+    category: "Phone Comparison",
+    date: "2026-12-13",
+    description: "Vivo Y05 aur Infinix Smart 20 ka comparison."
+  },
   {
     id: "v1",
     title: "Vivo Y05 vs Infinix Smart 20",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7718397159510428980",
-    thumbnail: "https://images.buffer.com/thumbnail/-WDnjEU0HuqCkDsNCeRuZfZ3LPV2oGkZEYJH5xiswl0?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1d414797a6dc17e9dcb298",
+    thumbnail: "https://i.ytimg.com/vi/ap_8LNfIi5k/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-12",
     description: "Battery, display, protection aur price ka comparison."
@@ -19,7 +39,7 @@ const VIDEOS_DATA = [
     title: "Samsung Galaxy A27 5G vs Galaxy A17",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7718395123763023156",
-    thumbnail: "https://images.buffer.com/thumbnail/vCQJwCpDxqYEbHXuq3WrrY8vhWwVZUmjaXJmoAghZ-o?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1d3f623e9f476b1afbb407",
+    thumbnail: "https://i.ytimg.com/vi/T55vPixdjDo/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-12",
     description: "Samsung ke dono phones ka side-by-side comparison."
@@ -29,7 +49,7 @@ const VIDEOS_DATA = [
     title: "Redmi Note 13 Pro vs Infinix Zero 40",
     platform: "tiktok",
     url: "https://www.tiktok.com/@itsdecordex/video/7717661758168550677",
-    thumbnail: "https://images.buffer.com/thumbnail/PoSJ4TWgsBo2SoZj2omsGHa3PYCwkhXWgJSE5GlX7y4?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FDaaYmXKXCEioGyjN.mp4",
+    thumbnail: "https://i.ytimg.com/vi/QEz4y7HXF6A/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-10",
     description: "200MP camera ya 50MP selfie? Dono phones ka comparison."
@@ -39,7 +59,7 @@ const VIDEOS_DATA = [
     title: "realme Neo 8 vs Infinix Note 60 Pro",
     platform: "tiktok",
     url: "https://www.tiktok.com/@itsdecordex/video/7717257245578317108",
-    thumbnail: "https://images.buffer.com/thumbnail/-T_fYa_rzL6T85g-jl1UkVw-oaWgjR95kixV9KsTYHY?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FGYifiOEuGveZTFIy.mp4",
+    thumbnail: "https://i.ytimg.com/vi/fCZPbHHgeO8/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-09",
     description: "Performance, battery, charging aur warranty ka comparison."
@@ -49,7 +69,7 @@ const VIDEOS_DATA = [
     title: "Infinix Smart 20 vs Itel A300 Plus",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7716920374218329351",
-    thumbnail: "https://images.buffer.com/thumbnail/kWV4UmUfgc4GiqPxTDKo72qXT0C6S8gXqGvifFYRTq0?url=https%3A%2F%2Ffiles.manuscdn.com%2Fuser_upload_by_module%2Fsession_file%2F310519663620750256%2FgDavbpOsAkgEXtiA.mp4",
+    thumbnail: "https://i.ytimg.com/vi/HIxgz7z-pkA/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-08",
     description: "Budget phones: price, protection, battery aur features."
