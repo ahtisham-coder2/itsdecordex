@@ -120,7 +120,7 @@ const VIDEOS_DATA = [
     title: "Aap Ka Phone Aap Ke Baare Mein Kitni Baatein Jaanta Hai?",
     platform: "tiktok",
     url: "https://www.tiktok.com/@itsdecordex/video/7700238593519815956",
-    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca975bea_thumbnail.webp",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca9759db756bea_thumbnail.webp",
     category: "Tech Facts & Privacy",
     date: "2026-10-24",
     description: "Phone permissions, location, microphone aur digital privacy."
