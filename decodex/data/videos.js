@@ -9,7 +9,7 @@ const VIDEOS_DATA = [
     title: "Xiaomi 15T Pro vs Xiaomi 17T Pro",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7719151207616400692",
-    thumbnail: "https://buffer-media-uploads.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b2115f22bfbcf4d53f52d23/thumbnail",
+    thumbnail: "https://i.ytimg.com/vi/vkejZrruydg/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-14",
     description: "Xiaomi 15T Pro aur Xiaomi 17T Pro ka comparison."
@@ -19,7 +19,7 @@ const VIDEOS_DATA = [
     title: "Vivo Y05 vs Infinix Smart 20",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7718761949374270772",
-    thumbnail: "https://buffer-media-uploads.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b2115f72bfbcf4d53f52d24/thumbnail",
+    thumbnail: "https://i.ytimg.com/vi/vpiK8YpqAsw/hqdefault.jpg",
     category: "Phone Comparison",
     date: "2026-12-13",
     description: "Vivo Y05 aur Infinix Smart 20 ka comparison."
@@ -120,7 +120,7 @@ const VIDEOS_DATA = [
     title: "Aap Ka Phone Aap Ke Baare Mein Kitni Baatein Jaanta Hai?",
     platform: "tiktok",
     url: "https://www.tiktok.com/@itsdecordex/video/7700238593519815956",
-    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca9759db756bea_thumbnail.webp",
+    thumbnail: "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b18014e5ead0a865d58dd19/6b1801517fca975bea_thumbnail.webp",
     category: "Tech Facts & Privacy",
     date: "2026-10-24",
     description: "Phone permissions, location, microphone aur digital privacy."
