@@ -14,7 +14,7 @@
         <nav class="nav-desktop" aria-label="Main">
           <a href="${toRoot}index.html" class="nav-link">Home</a>
           <a href="${toPages}about.html" class="nav-link">About</a>
-          <a href="${toPages}reviews.html" class="nav-link">Reviews</a>
+          <a href="${toPages}reviews.html" class="nav-link">Phones</a>
           <a href="${toPages}gadgets.html" class="nav-link">Gadgets</a>
           <a href="${toPages}videos.html" class="nav-link">Videos</a>
           <a href="${toPages}blog.html" class="nav-link">Blog</a>
@@ -54,7 +54,7 @@
         <li><a href="${toRoot}index.html" class="nav-mobile__link">Home</a></li>
         <li><a href="${toPages}about.html" class="nav-mobile__link">About</a></li>
         <li><a href="${toPages}videos.html" class="nav-mobile__link">Videos</a></li>
-        <li><a href="${toPages}reviews.html" class="nav-mobile__link">Reviews</a></li>
+        <li><a href="${toPages}reviews.html" class="nav-mobile__link">Phones</a></li>
         <li><a href="${toPages}finder.html" class="nav-mobile__link">Phone Finder</a></li>
         <li><a href="${toPages}compare.html" class="nav-mobile__link">Compare</a></li>
         <li><a href="${toPages}gadgets.html" class="nav-mobile__link">Gadgets</a></li>
@@ -93,7 +93,7 @@
           <div>
             <h3 class="footer-col__title">Explore</h3>
             <ul class="footer-links">
-              <li><a href="${toPages}reviews.html">Reviews</a></li>
+              <li><a href="${toPages}reviews.html">Phones</a></li>
               <li><a href="${toPages}videos.html">Videos</a></li>
               <li><a href="${toPages}finder.html">Phone Finder</a></li>
               <li><a href="${toPages}gadgets.html">Gadgets</a></li>
