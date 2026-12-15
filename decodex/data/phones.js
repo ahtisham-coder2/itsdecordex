@@ -46,7 +46,7 @@ const PHONES_DATA = [
     name: "Infinix Smart 20 (128GB)",
     brand: "Infinix",
     model: "Smart 20",
-    image: "https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-20.jpg",
+    image: "https://images.priceoye.pk/infinix-smart-20-pakistan-priceoye-0s4x3.jpg",
     pricePKR: 44999,
     priceChecked: "2026-12-12",
     priceSource: "https://www.whatmobile.com.pk/Infinix_Smart-20-128GB",
@@ -137,7 +137,7 @@ const PHONES_DATA = [
   },
   {
     id:"vivo-y05",name:"vivo Y05",brand:"vivo",model:"Y05",
-    image:"https://fdn2.gsmarena.com/vv/bigpic/vivo-y05.jpg",pricePKR:40995,priceChecked:"2026-12-15",
+    image:"https://images.priceoye.pk/vivo-y05-pakistan-priceoye-035r8.jpg",pricePKR:40995,priceChecked:"2026-12-15",
     priceSource:"https://www.pakistandiary.pk/tech/best-phones-under-50000-pakistan",availability:"PTA-approved market listing",
     display:{size:"6.74\"",refreshRate:"120Hz"},chipset:"Unisoc T7225",ram:"4GB",storage:"64GB / 128GB",
     battery:"6500mAh",connectivity:{fiveG:false},categories:["budget","battery"],tags:["vivo","y-series","4g"],
@@ -145,7 +145,7 @@ const PHONES_DATA = [
   },
   {
     id:"xiaomi-redmi-15c",name:"Xiaomi Redmi 15C",brand:"Xiaomi",model:"Redmi 15C",
-    image:"https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15c.jpg",pricePKR:43995,priceChecked:"2026-12-15",
+    image:"https://images.priceoye.pk/xiaomi-redmi-15c-pakistan-priceoye-c4z95.jpg",pricePKR:43995,priceChecked:"2026-12-15",
     priceSource:"https://www.pakistandiary.pk/tech/best-phones-under-50000-pakistan",availability:"PTA-approved market listing",
     display:{size:"6.9\"",refreshRate:"120Hz"},chipset:"MediaTek Helio G81 Ultra",ram:"4GB",storage:"128GB",
     battery:"6000mAh",connectivity:{fiveG:false},categories:["budget","battery","display"],tags:["xiaomi","redmi","4g"],
@@ -153,7 +153,7 @@ const PHONES_DATA = [
   },
   {
     id:"honor-x6c",name:"HONOR X6c",brand:"HONOR",model:"X6c",
-    image:"https://fdn2.gsmarena.com/vv/bigpic/honor-x6c.jpg",pricePKR:44995,priceChecked:"2026-12-15",
+    image:"https://images.priceoye.pk/honor-x6c-pakistan-priceoye-ebn3t-500x500.webp",pricePKR:44995,priceChecked:"2026-12-15",
     priceSource:"https://www.pakistandiary.pk/tech/best-phones-under-50000-pakistan",availability:"PTA-approved market listing",
     display:{size:"6.61\"",refreshRate:"120Hz"},chipset:"MediaTek Helio G81 Ultra",ram:"6GB",storage:"128GB",
     battery:"5300mAh",connectivity:{fiveG:false},categories:["budget","daily-use"],tags:["honor","x-series","4g"],
@@ -161,7 +161,7 @@ const PHONES_DATA = [
   },
   {
     id:"oppo-a6c",name:"OPPO A6C",brand:"OPPO",model:"A6C",
-    image:"https://fdn2.gsmarena.com/vv/bigpic/oppo-a6c.jpg",pricePKR:44495,priceChecked:"2026-12-15",
+    image:"https://www.oppo.com/content/dam/oppo_com/common/mkt/v2-2/a6c-en/navigation/440-440-white.png",pricePKR:44495,priceChecked:"2026-12-15",
     priceSource:"https://www.pakistandiary.pk/tech/best-phones-under-50000-pakistan",availability:"PTA-approved market listing",
     display:{size:"6.75\"",refreshRate:"120Hz"},chipset:"Unisoc T7250",ram:"4GB",storage:"128GB",
     battery:"7000mAh",connectivity:{fiveG:false},categories:["budget","battery"],tags:["oppo","a-series","4g"],
@@ -169,7 +169,7 @@ const PHONES_DATA = [
   },
   {
     id:"tecno-spark-40",name:"Tecno Spark 40",brand:"Tecno",model:"Spark 40",
-    image:"https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40.jpg",pricePKR:49999,priceChecked:"2026-12-15",
+    image:"https://www.authentico.pk/images/product_gallery/2_fb13e933-4c3c-4d39-882b-43fa7bcfe809.png",pricePKR:49999,priceChecked:"2026-12-15",
     priceSource:"https://www.pakistandiary.pk/tech/best-phones-under-50000-pakistan",availability:"PTA-approved market listing",
     display:{size:"6.67\"",refreshRate:"120Hz"},chipset:"MediaTek Helio G81",ram:"8GB",storage:"128GB",
     battery:"5200mAh",connectivity:{fiveG:false},categories:["budget","daily-use"],tags:["tecno","spark","4g"],
