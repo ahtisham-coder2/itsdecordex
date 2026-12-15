@@ -1193,3 +1193,52 @@
     gap: 4px;
   }
 }
+
+
+/* ========== WHITEBOARD MASCOT — STATIC HERO TREATMENT ========== */
+.hero-character {
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 1.25rem 0 1rem;
+  align-self: center;
+  overflow: visible;
+}
+
+.hero-character__img {
+  display: block;
+  width: min(100%, 540px);
+  max-width: 540px;
+  max-height: 520px;
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+  animation: none !important;
+  transform: none !important;
+  filter: drop-shadow(0 16px 24px rgba(30, 64, 175, 0.12));
+}
+
+.hero-character__tagline,
+.hero-float {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hero-character {
+    padding: 0.5rem 0 0.75rem;
+    margin: 0 auto;
+  }
+
+  .hero-character__img {
+    width: min(94vw, 440px);
+    max-width: 440px;
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-character__img {
+    width: min(96vw, 390px);
+    max-height: 410px;
+  }
+}
