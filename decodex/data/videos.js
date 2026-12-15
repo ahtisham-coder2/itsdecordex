@@ -9,7 +9,7 @@ const VIDEOS_DATA = [
     title: "Xiaomi 15T Pro vs Xiaomi 17T Pro",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7719151207616400692",
-    thumbnail: "https://images.buffer.com/thumbnail/Dygc8mjmqukpv7Q4kvlDmCIo_tnRgaSpLVyo5GsV3iI?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1feef94393a62a744e97cd",
+    thumbnail: "https://buffer-media-uploads.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b2115f22bfbcf4d53f52d23/thumbnail",
     category: "Phone Comparison",
     date: "2026-12-14",
     description: "Xiaomi 15T Pro aur Xiaomi 17T Pro ka comparison."
@@ -19,7 +19,7 @@ const VIDEOS_DATA = [
     title: "Vivo Y05 vs Infinix Smart 20",
     platform: "tiktok",
     url: "https://tiktok.com/@itsdecordex/video/7718761949374270772",
-    thumbnail: "https://images.buffer.com/thumbnail/WCGlGXd-Z9prsVpPHaCGhwAJbEsznKUnnJz80yPrQ-8?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b17ff4974addab2fa06102b%2F6b1e8cb9936793d3fd2a14c8",
+    thumbnail: "https://buffer-media-uploads.s3.amazonaws.com/6b17ff4974addab2fa06102b/6b2115f72bfbcf4d53f52d24/thumbnail",
     category: "Phone Comparison",
     date: "2026-12-13",
     description: "Vivo Y05 aur Infinix Smart 20 ka comparison."
