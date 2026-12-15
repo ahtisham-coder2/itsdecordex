@@ -364,3 +364,164 @@
   .page-home .hero-float { animation: none; }
   .page-home .video-track { scroll-behavior: auto; }
 }
+
+
+/* V2: stronger mobile art direction — mascot is integrated into the hero,
+   not presented as a separate block after the content. */
+@media (max-width: 640px) {
+  .page-home .logo__text { display: inline; font-size: 1.16rem; }
+  .page-home .logo { gap: 7px; }
+  .page-home .logo__mark { width: 40px; height: 40px; }
+
+  .page-home .hero {
+    overflow: hidden;
+    padding: 25px 0 30px;
+    background:
+      radial-gradient(ellipse at 88% 66%, rgba(37,99,235,.18), transparent 42%),
+      linear-gradient(145deg,#fff 0%,#f5f8ff 58%,#e8f1ff 100%);
+  }
+  .page-home .hero-inner {
+    display: block;
+    position: relative;
+    padding-inline: 20px;
+  }
+  .page-home .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+  .page-home .hero-eyebrow {
+    display: inline-flex;
+    margin-bottom: 18px;
+    font-size: .72rem;
+  }
+  .page-home .hero-title {
+    max-width: 100%;
+    margin-bottom: 13px;
+    font-size: clamp(2.45rem,10.4vw,3.45rem);
+    line-height: .99;
+    letter-spacing: -.06em;
+    text-align: left;
+  }
+  .page-home .hero-title__italic { color: #2563eb; }
+  .page-home .hero-desc {
+    max-width: 100%;
+    margin-bottom: 18px;
+    font-size: .91rem;
+    line-height: 1.48;
+    text-align: left;
+  }
+  .page-home .hero-ctas {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+    width: min(100%, 360px);
+    margin: 0;
+  }
+  .page-home .hero-ctas .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    padding: 11px 13px;
+    border-radius: 13px;
+    font-size: .86rem;
+  }
+  .page-home .hero-ctas .btn--primary { box-shadow: 0 8px 20px rgba(37,99,235,.22); }
+
+  .page-home .hero-character {
+    position: absolute;
+    z-index: 1;
+    right: 4%;
+    bottom: 126px;
+    display: flex;
+    width: 43%;
+    height: 218px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  .page-home .hero-character::before {
+    inset: 10% -8% 0;
+    border-radius: 48% 52% 45% 55%;
+    background: linear-gradient(145deg,rgba(191,219,254,.22),rgba(37,99,235,.18));
+    filter: blur(8px);
+  }
+  .page-home .hero-character__img {
+    width: 100%;
+    max-width: 190px;
+    height: 218px;
+    max-height: 218px;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 13px 18px rgba(30,64,175,.2));
+  }
+  .page-home .hero-character__tagline {
+    top: 0;
+    right: -4%;
+    z-index: 2;
+    padding: 7px 10px;
+    border-radius: 14px;
+    font-size: .76rem;
+    line-height: 1.12;
+  }
+  .page-home .hero-float { display: none; }
+
+  .page-home .hero-stats {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%;
+    margin-top: 230px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 10px 28px rgba(15,23,42,.07);
+  }
+  .page-home .hero-stat {
+    min-width: 0;
+    padding: 12px 11px;
+  }
+  .page-home .hero-stat__value {
+    overflow-wrap: anywhere;
+    font-size: clamp(.9rem,3.8vw,1.08rem);
+    line-height: 1.2;
+  }
+  .page-home .hero-stat__label { font-size: .7rem; }
+
+  .page-home #videos-preview {
+    padding-top: 42px;
+    background: linear-gradient(180deg,#fff 0%,#f7f9ff 100%);
+  }
+  .page-home .section-header {
+    text-align: left;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .page-home .section-header__eyebrow { text-align: left; }
+  .page-home .section-header__title {
+    text-align: left;
+    font-size: clamp(1.85rem,7.8vw,2.35rem);
+  }
+  .page-home .section-header__desc {
+    max-width: 100%;
+    text-align: left;
+  }
+  .page-home .carousel-nav { justify-content: flex-end; }
+  .page-home .video-card {
+    flex-basis: min(82vw,330px);
+    overflow: hidden;
+    background: #fff;
+  }
+}
+@media (max-width: 380px) {
+  .page-home .logo__text { font-size: 1.03rem; }
+  .page-home .hero-title { font-size: 2.28rem; }
+  .page-home .hero-character { width: 40%; right: 3%; height: 195px; bottom: 130px; }
+  .page-home .hero-character__img { height: 195px; }
+  .page-home .hero-stats { margin-top: 210px; }
+}
