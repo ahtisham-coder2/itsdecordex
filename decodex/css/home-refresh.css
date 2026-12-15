@@ -525,3 +525,69 @@
   .page-home .hero-character__img { height: 195px; }
   .page-home .hero-stats { margin-top: 210px; }
 }
+
+
+/* V3: remove mascot/stat overlap on narrow screens.
+   Reserve a dedicated character zone after the content instead of placing
+   the mascot behind the CTA and stat cards. */
+@media (max-width: 640px) {
+  .page-home .hero-inner {
+    display: block;
+    position: relative;
+    padding-inline: 20px;
+    padding-bottom: 238px;
+  }
+  .page-home .hero-content {
+    position: relative;
+    z-index: 3;
+  }
+  .page-home .hero-stats {
+    position: relative;
+    z-index: 3;
+    margin-top: 16px;
+    width: 100%;
+  }
+  .page-home .hero-character {
+    position: absolute;
+    z-index: 1;
+    right: 5%;
+    bottom: 0;
+    display: flex;
+    width: min(48%, 220px);
+    height: 226px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  .page-home .hero-character::before {
+    inset: 12% -8% 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,rgba(59,130,246,.18),transparent 70%);
+    filter: blur(9px);
+  }
+  .page-home .hero-character__img {
+    width: 100%;
+    height: 226px;
+    max-height: 226px;
+    max-width: 205px;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+  .page-home .hero-character__tagline {
+    top: 8px;
+    right: 0;
+    font-size: .78rem;
+  }
+  .page-home .hero-float { display: none; }
+}
+@media (max-width: 380px) {
+  .page-home .hero-inner { padding-bottom: 210px; }
+  .page-home .hero-character {
+    width: 46%;
+    height: 205px;
+  }
+  .page-home .hero-character__img { height: 205px; }
+}
