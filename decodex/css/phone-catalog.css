@@ -51,3 +51,5 @@
 .catalogue-detail__source{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:900px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.catalogue-grid{grid-template-columns:1fr 1fr;gap:10px}.catalogue-card__image{height:160px;padding:12px}.catalogue-card__body{padding:12px}.catalogue-card h2{font-size:.93rem}.catalogue-price{font-size:1.15rem}.catalogue-specchips{gap:5px;margin:10px 0}.catalogue-specchips span{font-size:.65rem;padding:5px 6px}.catalogue-search-row{grid-template-columns:1fr}.catalogue-detail__layout{grid-template-columns:1fr}.catalogue-detail__image{min-height:180px}.catalogue-detail__image img{max-height:210px}.catalogue-spec-table{grid-template-columns:1fr 1fr}}
+
+.catalogue-card__image.is-missing:after{content:"Product image unavailable";font-size:.82rem;color:#64748b;text-align:center}
