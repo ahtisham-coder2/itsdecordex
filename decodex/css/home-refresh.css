@@ -1008,3 +1008,227 @@
   .page-home .hero-character__tagline { font-size: .95rem; right: -3px; }
   .page-home .hero-stat { padding: 9px; }
 }
+
+
+/* V6 — final mobile hero separation.
+   Mascot is a static part of the hero background composition. The slogan
+   has its own reserved row above the artwork, never over the face. */
+@media (max-width: 640px) {
+  .page-home .hero {
+    overflow: hidden;
+    isolation: isolate;
+    padding: 22px 0 28px;
+    background:
+      radial-gradient(ellipse at 78% 38%,rgba(37,99,235,.14),transparent 43%),
+      linear-gradient(135deg,#fff 0%,#f5f8ff 58%,#eaf2ff 100%);
+  }
+  .page-home .hero-inner {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  .page-home .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0,1.14fr) minmax(0,.86fr);
+    grid-template-areas:
+      "eyebrow eyebrow"
+      "title mascot"
+      "desc desc"
+      "ctas ctas"
+      "stats stats";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 18px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .page-home .hero-eyebrow {
+    grid-area: eyebrow;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
+    font-size: .72rem;
+  }
+  .page-home .hero-title {
+    grid-area: title;
+    align-self: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.55rem,6.3vw,2.45rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+  .page-home .hero-title br { display: none; }
+  .page-home .hero-character {
+    grid-area: mascot;
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-rows: 58px minmax(0,1fr);
+    align-self: stretch;
+    justify-self: stretch;
+    align-items: end;
+    justify-items: center;
+    width: 100%;
+    height: clamp(218px,62vw,252px);
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 48% 48% 24px 24px;
+    background: radial-gradient(ellipse at 52% 65%,rgba(59,130,246,.14),transparent 70%);
+    pointer-events: none;
+  }
+  .page-home .hero-character__glow {
+    position: absolute;
+    inset: 28% 0 0;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,rgba(59,130,246,.13),transparent 72%);
+  }
+  .page-home .hero-character__tagline {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-self: end;
+    align-self: center;
+    gap: 0;
+    margin: 0 3px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #101b3b;
+    font-family: 'Caveat',cursive;
+    font-size: clamp(1.05rem,3.8vw,1.35rem);
+    font-weight: 700;
+    line-height: .92;
+    text-align: right;
+    white-space: nowrap;
+    transform: rotate(-4deg);
+  }
+  .page-home .hero-character__tagline span,
+  .page-home .hero-character__tagline em { display: block; }
+  .page-home .hero-character__tagline em {
+    color: #0758ed;
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .page-home .hero-character__img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    align-self: end;
+    justify-self: center;
+    width: 100%;
+    height: 100%;
+    max-width: 205px;
+    max-height: 100%;
+    margin: 0;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 10px 14px rgba(30,64,175,.15));
+    animation: none !important;
+    transform: none !important;
+  }
+  .page-home .hero-float { display: none !important; }
+  .page-home .hero-desc {
+    grid-area: desc;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.52;
+    overflow-wrap: break-word;
+  }
+  .page-home .hero-ctas {
+    grid-area: ctas;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    margin: 0;
+  }
+  .page-home .hero-ctas .btn {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+  .page-home .hero-stats {
+    grid-area: stats;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    margin: 0;
+    overflow: visible;
+  }
+  .page-home .hero-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 78px;
+    margin: 0;
+    padding: 11px 12px;
+    box-sizing: border-box;
+    gap: 4px;
+    border: 1px solid rgba(37,99,235,.14);
+    border-radius: 16px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 8px 20px rgba(30,64,175,.07);
+  }
+  .page-home .hero-stat + .hero-stat { border-left: 1px solid rgba(37,99,235,.14); }
+  .page-home .hero-stat__value {
+    max-width: 100%;
+    font-size: clamp(.82rem,3.5vw,1rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .page-home .hero-stat__label {
+    font-size: clamp(.65rem,2.8vw,.76rem);
+    line-height: 1.25;
+  }
+}
+@media (max-width: 380px) {
+  .page-home .hero-inner { padding-inline: 13px; }
+  .page-home .hero-content {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+    column-gap: 8px;
+    row-gap: 16px;
+  }
+  .page-home .hero-title { font-size: clamp(1.48rem,6.2vw,1.8rem); }
+  .page-home .hero-character { height: 218px; grid-template-rows: 56px minmax(0,1fr); }
+  .page-home .hero-character__img { max-width: 170px; }
+  .page-home .hero-character__tagline { font-size: 1rem; }
+  .page-home .hero-stat { padding: 9px; }
+}
