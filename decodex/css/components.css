@@ -1913,3 +1913,160 @@
   .finder-phone-card__image { min-height: 132px; }
   .finder-phone-card__image img { height: 132px; }
 }
+
+/* ========== DECODEX MOBILE HEADER FIX — PREVIEW PASS 2 ========== */
+@media (max-width: 768px) {
+  #site-header .site-header {
+    height: 68px !important;
+    min-height: 68px;
+  }
+
+  #site-header .header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  #site-header .logo {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    max-width: 172px;
+    white-space: nowrap;
+  }
+
+  #site-header .logo__mark {
+    display: block;
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px;
+    object-fit: contain;
+  }
+
+  #site-header .logo__text {
+    font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+    letter-spacing: -0.045em;
+    overflow: visible;
+  }
+
+  #site-header .header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  #site-header .search-bar-trigger {
+    display: flex;
+    flex: 0 1 clamp(112px, 34vw, 176px) !important;
+    width: clamp(112px, 34vw, 176px) !important;
+    min-width: 0 !important;
+    max-width: 176px;
+    height: 42px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  #site-header .search-bar-trigger svg {
+    flex: 0 0 18px;
+  }
+
+  #site-header .search-bar-trigger span {
+    display: block !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #site-header .search-bar-trigger kbd {
+    display: none !important;
+  }
+
+  #site-header .menu-toggle {
+    display: flex;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #nav-mobile {
+    top: 68px;
+  }
+
+  #announcement-banner {
+    padding: 10px 42px 10px 14px;
+    font-size: 13px;
+    line-height: 1.35;
+    min-height: 0;
+  }
+
+  #announcement-banner .announcement-banner__close {
+    right: 12px;
+  }
+
+  .hero-character {
+    min-height: 0 !important;
+    padding: 2.1rem 0 0.4rem !important;
+  }
+
+  .hero-character__img {
+    display: block;
+    width: min(58vw, 220px) !important;
+    max-width: 220px !important;
+    max-height: 300px !important;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 390px) {
+  #site-header .header-inner {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+
+  #site-header .logo {
+    max-width: 148px;
+    gap: 5px;
+  }
+
+  #site-header .logo__mark {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px;
+  }
+
+  #site-header .logo__text {
+    font-size: 1.08rem;
+  }
+
+  #site-header .search-bar-trigger {
+    flex-basis: 108px !important;
+    width: 108px !important;
+    height: 38px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+
+  #site-header .menu-toggle {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 38px;
+  }
+}
